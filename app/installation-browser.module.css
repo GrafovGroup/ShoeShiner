@@ -38,7 +38,7 @@
   background-repeat: no-repeat;
 }
 @media (forced-colors: active) { .filters select { appearance: auto; } }
-.clear, .galleryLink { color: #51442d; text-underline-offset: .22em; text-decoration: underline; font-weight: 600; }
+.clear, .cardLinks a { color: #51442d; text-underline-offset: .22em; text-decoration: underline; font-weight: 600; }
 .clear { display: inline-flex; align-items: center; min-height: 2.85rem; }
 .count { margin: 1.15rem 0 1.3rem; color: #424a3f; font-weight: 600; }
 .empty { max-width: 54ch; min-height: 9rem; margin: 0; }
@@ -51,7 +51,8 @@
 .grid figcaption { padding-top: .8rem; }
 .facility { margin: 0 0 .25rem; color: #62563d; font-size: .92rem; }
 .grid h2 { margin: 0; font-size: clamp(1.2rem, 1.7vw, 1.55rem); font-weight: 650; letter-spacing: -.03em; line-height: 1.2; }
-.galleryLink { display: inline-block; padding-block: .45rem; }
+.cardLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.cardLinks a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 @media (min-width: 100rem) { .grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
 @media (max-width: 62rem) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (max-width: 44rem) { .intro { grid-template-columns: 1fr; } .filters label { flex: 1 1 12rem; } }

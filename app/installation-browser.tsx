@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { InstallationItem } from "./installation-collection";
+import { pricingHref } from "./site-data";
 import styles from "./installation-browser.module.css";
 
 const facilities: Record<string, string> = {
@@ -94,7 +95,10 @@ export function InstallationBrowser({items, machines, initial}: Props) {
             <figcaption>
               <p className={styles.facility}>{facilities[item.facility]}</p>
               <h2>{item.caption}</h2>
-              <a className={styles.galleryLink} href={item.galleryHref}>{item.name} gallery</a>
+              <div className={styles.cardLinks}>
+                <a href={item.galleryHref}>{item.name} gallery</a>
+                <a href={pricingHref(item.machine)} aria-label={`Request pricing for ${item.name}`}>Request pricing</a>
+              </div>
             </figcaption>
           </figure>
         </li>)}</ul>}
