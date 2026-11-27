@@ -24,7 +24,7 @@ export const machines: Machine[] = [
   {
     slug: "ellipse-plus",
     name: "Ellipse Plus",
-    colours: "2 colour options",
+    colours: "2 listed finishes",
     format: "Premium freestanding",
     intro: "A tall architectural machine with a compact curved footprint for visible lobby placement.",
     image: "/legacy-assets/ellipse-plus-675da6e91f.png",
@@ -44,7 +44,7 @@ export const machines: Machine[] = [
   {
     slug: "quadro-plus",
     name: "Quadro Plus",
-    colours: "1 colour option",
+    colours: "1 listed finish",
     format: "Premium freestanding",
     intro: "A clean rectangular form suited to contemporary commercial interiors and daily guest use.",
     image: "/legacy-assets/quadro-plus-7708627d8f.png",
@@ -60,7 +60,7 @@ export const machines: Machine[] = [
   {
     slug: "elegance-couleur-plus",
     name: "Elégance Couleur Plus",
-    colours: "5 colour options",
+    colours: "5 listed finishes",
     format: "Enclosed freestanding",
     intro: "A premium enclosed design that makes the machine an intentional part of the interior.",
     image: "/legacy-assets/elegance-couleur-plu-4e237c89a2.png",
@@ -80,7 +80,7 @@ export const machines: Machine[] = [
   {
     slug: "elegance-nature-plus",
     name: "Elégance Nature Plus",
-    colours: "5 colour options",
+    colours: "5 listed finishes",
     format: "Enclosed freestanding",
     intro: "A refined enclosed machine for facilities that want a warmer material expression.",
     image: "/legacy-assets/elegance-nature-plus-17cc9f65ef.png",
@@ -95,9 +95,9 @@ export const machines: Machine[] = [
   {
     slug: "polifix-3",
     name: "Polifix 3",
-    colours: "7 colour options",
+    colours: "7 listed finishes",
     format: "Freestanding",
-    intro: "A recognizable commercial format with an upright grip and accessible three-brush arrangement.",
+    intro: "A shallow freestanding cabinet with three brushes and a lockable compartment for storing shoe polish.",
     image: "/legacy-assets/polifix-3-51a199806a.png",
     ideal: ["Busy office lobbies", "Public facilities", "Conference venues"],
     specs: {
@@ -110,7 +110,7 @@ export const machines: Machine[] = [
   {
     slug: "polifix-4",
     name: "Polifix 4",
-    colours: "6 colour options",
+    colours: "6 listed finishes",
     format: "Freestanding",
     intro: "A substantial upright model for prominent placement and repeat commercial use.",
     image: "/legacy-assets/polifix-4-50ec272276.png",
@@ -125,7 +125,7 @@ export const machines: Machine[] = [
   {
     slug: "polifix-2",
     name: "Polifix 2",
-    colours: "4 colour options",
+    colours: "5 listed finishes",
     format: "Compact freestanding",
     intro: "A practical stainless-steel format with a tall handle and compact floor footprint.",
     image: "/legacy-assets/polifix-2-255bee4930.png",
@@ -145,7 +145,7 @@ export const machines: Machine[] = [
   {
     slug: "polifix-2-plus",
     name: "Polifix 2 Plus",
-    colours: "4 colour options",
+    colours: "4 listed finishes",
     format: "Compact freestanding",
     intro: "A refined Polifix configuration for commercial interiors requiring a clean, durable footprint.",
     image: "/legacy-assets/polifix-2-plus-2bcef897d9.png",
@@ -161,7 +161,7 @@ export const machines: Machine[] = [
   {
     slug: "cosmo-plus",
     name: "Cosmo Plus",
-    colours: "7 colour options",
+    colours: "7 listed finishes",
     format: "Freestanding with handle",
     intro: "A compact shoe polisher with a 95 cm-high support handle and a push-button starter in the grip.",
     image: "/legacy-assets/cosmo-plus-70f296737f.png",
@@ -177,9 +177,9 @@ export const machines: Machine[] = [
   {
     slug: "elegance-couleur",
     name: "Elégance Couleur",
-    colours: "5 colour options",
-    format: "Enclosed wall-form",
-    intro: "An elegant enclosed machine that gives a facility a strong, finished visual presence.",
+    colours: "5 listed finishes",
+    format: "Compact floor unit",
+    intro: "A low freestanding shoe polisher with a curved metal cover and three brushes, available in painted or brushed-steel finishes.",
     image: "/legacy-assets/elegance-couleur-379a322297.png",
     installation: {
       width: 1440, height: 1080,
@@ -197,9 +197,9 @@ export const machines: Machine[] = [
   {
     slug: "elegance-nature",
     name: "Elégance Nature",
-    colours: "6 colour options",
-    format: "Enclosed wall-form",
-    intro: "A warm-finish machine family for interiors where natural materials shape the design language.",
+    colours: "6 listed finishes",
+    format: "Compact floor unit",
+    intro: "A compact freestanding shoe polisher with a curved wooden cover over three brushes, sized for clubhouses and hotel interiors.",
     image: "/legacy-assets/elegance-nature-db165ff515.png",
     ideal: ["Clubhouses", "Hotels", "Boutique commercial properties"],
     specs: {
@@ -212,7 +212,7 @@ export const machines: Machine[] = [
   {
     slug: "ellipse",
     name: "Ellipse",
-    colours: "Architectural finish",
+    colours: "2 listed finishes",
     format: "Premium freestanding",
     intro: "A streamlined vertical machine with a minimal oval profile for modern lobby environments.",
     image: "/legacy-assets/ellipse-5af52f2cfb.png",

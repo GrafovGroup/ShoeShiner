@@ -1,0 +1,579 @@
+{
+  "ellipse": {
+    "finishes": [
+      {
+        "src": "/gallery/finishes/ellipse/brushed-stainless-steel.webp",
+        "alt": "Ellipse in brushed stainless steel.",
+        "caption": "Brushed stainless steel"
+      },
+      {
+        "src": "/gallery/finishes/ellipse/brushed-stainless-steel-leather-top.webp",
+        "alt": "Ellipse in brushed stainless steel with leather top.",
+        "caption": "Brushed stainless steel with leather top"
+      }
+    ],
+    "sourceUrl": "https://www.heute-shoeshine.de/en/shoe-shine-machine/ellipse",
+    "installations": [
+      {
+        "src": "/gallery/locations/ellipse-atrium.webp",
+        "alt": "Three-brush Ellipse in a tiled atrium framed by tall planters.",
+        "caption": "Atrium installation",
+        "thumb": "/gallery/thumbs/locations/ellipse-atrium.webp"
+      },
+      {
+        "src": "/gallery/locations/ellipse-moscow.webp",
+        "alt": "Ellipse beside the entrance doors of a Moscow building.",
+        "caption": "Moscow entrance",
+        "thumb": "/gallery/thumbs/locations/ellipse-moscow.webp"
+      }
+    ],
+    "videos": []
+  },
+  "ellipse-plus": {
+    "finishes": [
+      {
+        "src": "/gallery/finishes/ellipse-plus/brushed-stainless-steel.webp",
+        "alt": "Ellipse Plus in brushed stainless steel.",
+        "caption": "Brushed stainless steel"
+      },
+      {
+        "src": "/gallery/finishes/ellipse-plus/brushed-stainless-steel-leather-top.webp",
+        "alt": "Ellipse Plus in brushed stainless steel with leather top.",
+        "caption": "Brushed stainless steel with leather top"
+      }
+    ],
+    "sourceUrl": "https://www.heute-shoeshine.de/en/shoe-shine-machine/ellipse",
+    "installations": [
+      {
+        "src": "/installations/ellipse-plus-1440.webp",
+        "alt": "Brushed-steel Ellipse Plus beside a mirror in a tiled alcove.",
+        "caption": "Bayview Village",
+        "thumb": "/gallery/thumbs/installations/ellipse-plus-1440.webp"
+      },
+      {
+        "src": "/gallery/locations/ellipse-plus-yorkdale.webp",
+        "alt": "The silver Ellipse Plus against a wood-clad column by the Yorkdale elevators.",
+        "caption": "Yorkdale elevator lobby",
+        "thumb": "/gallery/thumbs/locations/ellipse-plus-yorkdale.webp"
+      },
+      {
+        "src": "/gallery/locations/ellipse-plus-royal-bank-plaza.webp",
+        "alt": "An Ellipse Plus beside a stainless-steel column and planter at Royal Bank Plaza.",
+        "caption": "Royal Bank Plaza",
+        "thumb": "/gallery/thumbs/locations/ellipse-plus-royal-bank-plaza.webp"
+      },
+      {
+        "src": "/gallery/locations/ellipse-plus-ocean-aviation.webp",
+        "alt": "An Ellipse Plus next to a window and lounge seating at Ocean Aviation.",
+        "caption": "Ocean Aviation lounge",
+        "thumb": "/gallery/thumbs/locations/ellipse-plus-ocean-aviation.webp"
+      }
+    ],
+    "videos": [
+      {
+        "src": "/gallery/videos/ellipse-plus.mp4",
+        "poster": "/gallery/videos/ellipse-plus.webp",
+        "alt": "A brown leather shoe moves beneath the brushes at the base of the curved stainless-steel cabinet.",
+        "caption": "Using the Ellipse Plus at Bayview Village"
+      }
+    ]
+  },
+  "quadro-plus": {
+    "finishes": [
+      {
+        "src": "/gallery/finishes/quadro-plus/brushed-stainless-steel.webp",
+        "alt": "Quadro Plus in brushed stainless steel.",
+        "caption": "Brushed stainless steel"
+      }
+    ],
+    "sourceUrl": "https://www.heute.pl/maszyny-do-czyszczenia-obuwia/design/quadro/",
+    "installations": [
+      {
+        "src": "/gallery/locations/quadro-plus-coat-room.webp",
+        "alt": "Stainless-steel Quadro Plus in an alcove between a coat rail and a bench.",
+        "caption": "Coatroom installation",
+        "thumb": "/gallery/thumbs/locations/quadro-plus-coat-room.webp"
+      }
+    ],
+    "videos": []
+  },
+  "polifix-2": {
+    "finishes": [
+      {
+        "src": "/gallery/finishes/polifix-2/24-carat-gold-coating.webp",
+        "alt": "Polifix 2 in 24-carat gold coating.",
+        "caption": "24-carat gold coating"
+      },
+      {
+        "src": "/gallery/finishes/polifix-2/brushed-stainless-steel.webp",
+        "alt": "Polifix 2 in brushed stainless steel.",
+        "caption": "Brushed stainless steel"
+      },
+      {
+        "src": "/gallery/finishes/polifix-2/graphite.webp",
+        "alt": "Polifix 2 in graphite.",
+        "caption": "Graphite (RAL 7022)"
+      },
+      {
+        "src": "/gallery/finishes/polifix-2/high-gloss-chrome.webp",
+        "alt": "Polifix 2 in high-gloss chrome.",
+        "caption": "High-gloss chrome"
+      },
+      {
+        "src": "/gallery/finishes/polifix-2/white.webp",
+        "alt": "Polifix 2 in white.",
+        "caption": "White (RAL 9016)"
+      }
+    ],
+    "sourceUrl": "https://www.heute-shoeshine.de/en/shoe-shine-machine/polifix-2",
+    "installations": [
+      {
+        "src": "/installations/polifix-2-1440.webp",
+        "alt": "Chrome Polifix 2 with an upright handle against a marble lobby wall.",
+        "caption": "333 Bay Street",
+        "thumb": "/gallery/thumbs/installations/polifix-2-1440.webp"
+      },
+      {
+        "src": "/gallery/locations/polifix-2-eaton-centre.webp",
+        "alt": "Polifix 2 on a marble floor below patterned wall panels at CF Toronto Eaton Centre.",
+        "caption": "CF Toronto Eaton Centre",
+        "thumb": "/gallery/thumbs/locations/polifix-2-eaton-centre.webp"
+      },
+      {
+        "src": "/gallery/locations/polifix-2-yonge.webp",
+        "alt": "Polifix 2 alongside a yellow built-in bench in the lobby at 5775 Yonge Street.",
+        "caption": "5775 Yonge Street",
+        "thumb": "/gallery/thumbs/locations/polifix-2-yonge.webp"
+      },
+      {
+        "src": "/gallery/locations/polifix-2-york-heritage.webp",
+        "alt": "Front view of a Polifix 2 against a white wall in a York Heritage property.",
+        "caption": "York Heritage lobby",
+        "thumb": "/gallery/thumbs/locations/polifix-2-york-heritage.webp"
+      }
+    ],
+    "videos": [
+      {
+        "src": "/gallery/videos/polifix-2.mp4",
+        "poster": "/gallery/videos/polifix-2.webp",
+        "alt": "A visitor grips the upright handle and moves a black boot against the brushes beneath the chrome housing.",
+        "caption": "Using the Polifix 2 at York Heritage"
+      }
+    ]
+  },
+  "polifix-2-plus": {
+    "finishes": [
+      {
+        "src": "/gallery/finishes/polifix-2-plus/brushed-stainless-steel.webp",
+        "alt": "Polifix 2 Plus in brushed stainless steel.",
+        "caption": "Brushed stainless steel"
+      },
+      {
+        "src": "/gallery/finishes/polifix-2-plus/graphite.webp",
+        "alt": "Polifix 2 Plus in graphite.",
+        "caption": "Graphite (RAL 7022)",
+        "thumb": "/gallery/thumbs/finishes/polifix-2-plus/graphite.webp"
+      },
+      {
+        "src": "/gallery/finishes/polifix-2-plus/high-gloss-chrome.webp",
+        "alt": "Polifix 2 Plus in high-gloss chrome.",
+        "caption": "High-gloss chrome",
+        "thumb": "/gallery/thumbs/finishes/polifix-2-plus/high-gloss-chrome.webp"
+      },
+      {
+        "src": "/gallery/finishes/polifix-2-plus/white.webp",
+        "alt": "Polifix 2 Plus in white.",
+        "caption": "White (RAL 9016)",
+        "thumb": "/gallery/thumbs/finishes/polifix-2-plus/white.webp"
+      }
+    ],
+    "sourceUrl": "https://www.heute-shoeshine.de/en/shoe-shine-machine/polifix-2",
+    "installations": [
+      {
+        "src": "/gallery/locations/polifix-2-plus-showroom.webp",
+        "alt": "A Polifix 2 Plus with a wraparound rail and gold-toned brush cover on a showroom floor.",
+        "caption": "Showroom display",
+        "thumb": "/gallery/thumbs/locations/polifix-2-plus-showroom.webp"
+      }
+    ],
+    "videos": []
+  },
+  "polifix-3": {
+    "finishes": [
+      {
+        "src": "/gallery/finishes/polifix-3/brushed-stainless-steel-door.webp",
+        "alt": "Polifix 3 in black with brushed stainless-steel door.",
+        "caption": "Black with brushed stainless-steel door",
+        "thumb": "/gallery/thumbs/finishes/polifix-3/brushed-stainless-steel-door.webp"
+      },
+      {
+        "src": "/gallery/finishes/polifix-3/embossed-stainless-steel-door.webp",
+        "alt": "Polifix 3 in black with embossed stainless-steel door.",
+        "caption": "Black with embossed stainless-steel door",
+        "thumb": "/gallery/thumbs/finishes/polifix-3/embossed-stainless-steel-door.webp"
+      },
+      {
+        "src": "/gallery/finishes/polifix-3/jacaranda-door.webp",
+        "alt": "Polifix 3 in black with jacaranda door.",
+        "caption": "Black with jacaranda door",
+        "thumb": "/gallery/thumbs/finishes/polifix-3/jacaranda-door.webp"
+      },
+      {
+        "src": "/gallery/finishes/polifix-3/light-oak-door.webp",
+        "alt": "Polifix 3 in black with light oak door.",
+        "caption": "Black with light oak door",
+        "thumb": "/gallery/thumbs/finishes/polifix-3/light-oak-door.webp"
+      },
+      {
+        "src": "/gallery/finishes/polifix-3/steel-design-embossed-door.webp",
+        "alt": "Polifix 3 in black with Steel Design embossed door.",
+        "caption": "Black with Steel Design embossed door",
+        "thumb": "/gallery/thumbs/finishes/polifix-3/steel-design-embossed-door.webp"
+      },
+      {
+        "src": "/gallery/finishes/polifix-3/graphite.webp",
+        "alt": "Polifix 3 in graphite.",
+        "caption": "Graphite (RAL 7022)",
+        "thumb": "/gallery/thumbs/finishes/polifix-3/graphite.webp"
+      },
+      {
+        "src": "/gallery/finishes/polifix-3/white.webp",
+        "alt": "Polifix 3 in white.",
+        "caption": "White (RAL 9016)"
+      }
+    ],
+    "sourceUrl": "https://www.heute-shoeshine.de/en/shoe-shine-machine/polifix-3",
+    "installations": [],
+    "videos": []
+  },
+  "polifix-4": {
+    "finishes": [
+      {
+        "src": "/gallery/finishes/polifix-4/brass-trim.webp",
+        "alt": "Polifix 4 in black with brass trim.",
+        "caption": "Black with brass trim",
+        "thumb": "/gallery/thumbs/finishes/polifix-4/brass-trim.webp"
+      },
+      {
+        "src": "/gallery/finishes/polifix-4/brushed-stainless-steel-door.webp",
+        "alt": "Polifix 4 in black with brushed stainless-steel door.",
+        "caption": "Black with brushed stainless-steel door",
+        "thumb": "/gallery/thumbs/finishes/polifix-4/brushed-stainless-steel-door.webp"
+      },
+      {
+        "src": "/gallery/finishes/polifix-4/embossed-stainless-steel-door.webp",
+        "alt": "Polifix 4 in black with embossed stainless-steel door.",
+        "caption": "Black with embossed stainless-steel door",
+        "thumb": "/gallery/thumbs/finishes/polifix-4/embossed-stainless-steel-door.webp"
+      },
+      {
+        "src": "/gallery/finishes/polifix-4/jacaranda-door.webp",
+        "alt": "Polifix 4 in black with jacaranda door.",
+        "caption": "Black with jacaranda door",
+        "thumb": "/gallery/thumbs/finishes/polifix-4/jacaranda-door.webp"
+      },
+      {
+        "src": "/gallery/finishes/polifix-4/light-oak-door.webp",
+        "alt": "Polifix 4 in black with light oak door.",
+        "caption": "Black with light oak door",
+        "thumb": "/gallery/thumbs/finishes/polifix-4/light-oak-door.webp"
+      },
+      {
+        "src": "/gallery/finishes/polifix-4/steel-design-embossed-door.webp",
+        "alt": "Polifix 4 in black with Steel Design embossed door.",
+        "caption": "Black with Steel Design embossed door",
+        "thumb": "/gallery/thumbs/finishes/polifix-4/steel-design-embossed-door.webp"
+      }
+    ],
+    "sourceUrl": "https://www.heute-shoeshine.de/en/shoe-shine-machine/polifix-4",
+    "installations": [],
+    "videos": []
+  },
+  "elegance-couleur": {
+    "finishes": [
+      {
+        "src": "/gallery/finishes/elegance-couleur/black.webp",
+        "alt": "Elégance Couleur in black.",
+        "caption": "Black (RAL 9005)",
+        "thumb": "/gallery/thumbs/finishes/elegance-couleur/black.webp"
+      },
+      {
+        "src": "/gallery/finishes/elegance-couleur/bordeaux.webp",
+        "alt": "Elégance Couleur in bordeaux.",
+        "caption": "Bordeaux (RAL 3004)",
+        "thumb": "/gallery/thumbs/finishes/elegance-couleur/bordeaux.webp"
+      },
+      {
+        "src": "/gallery/finishes/elegance-couleur/brushed-stainless-steel.webp",
+        "alt": "Elégance Couleur in brushed stainless steel.",
+        "caption": "Brushed stainless steel",
+        "thumb": "/gallery/thumbs/finishes/elegance-couleur/brushed-stainless-steel.webp"
+      },
+      {
+        "src": "/gallery/finishes/elegance-couleur/graphite.webp",
+        "alt": "Elégance Couleur in graphite.",
+        "caption": "Graphite (RAL 7022)",
+        "thumb": "/gallery/thumbs/finishes/elegance-couleur/graphite.webp"
+      },
+      {
+        "src": "/gallery/finishes/elegance-couleur/silver.webp",
+        "alt": "Elégance Couleur in silver.",
+        "caption": "Silver (RAL 9006)",
+        "thumb": "/gallery/thumbs/finishes/elegance-couleur/silver.webp"
+      }
+    ],
+    "sourceUrl": "https://www.heute-shoeshine.de/en/shoe-shine-machine/elegance-couleur",
+    "installations": [
+      {
+        "src": "/installations/elegance-couleur-1440.webp",
+        "alt": "The low-profile Elégance Couleur against wood panelling at the Granite Club.",
+        "caption": "Granite Club",
+        "thumb": "/gallery/thumbs/installations/elegance-couleur-1440.webp"
+      },
+      {
+        "src": "/gallery/locations/elegance-couleur-steeles.webp",
+        "alt": "A black Elégance Couleur at the base of a stone wall at SteelesTech.",
+        "caption": "SteelesTech entrance",
+        "thumb": "/gallery/thumbs/locations/elegance-couleur-steeles.webp"
+      }
+    ],
+    "videos": [
+      {
+        "src": "/gallery/videos/elegance-couleur.mp4",
+        "poster": "/gallery/videos/elegance-couleur.webp",
+        "alt": "A shoe meets the brushes on the low black machine beside a wood-panelled wall.",
+        "caption": "Using the Elégance Couleur at the Granite Club"
+      }
+    ]
+  },
+  "elegance-couleur-plus": {
+    "finishes": [
+      {
+        "src": "/gallery/finishes/elegance-couleur-plus/black.webp",
+        "alt": "Elégance Couleur Plus in black.",
+        "caption": "Black (RAL 9005)"
+      },
+      {
+        "src": "/gallery/finishes/elegance-couleur-plus/bordeaux.webp",
+        "alt": "Elégance Couleur Plus in bordeaux.",
+        "caption": "Bordeaux (RAL 3004)"
+      },
+      {
+        "src": "/gallery/finishes/elegance-couleur-plus/brushed-stainless-steel.webp",
+        "alt": "Elégance Couleur Plus in brushed stainless steel.",
+        "caption": "Brushed stainless steel"
+      },
+      {
+        "src": "/gallery/finishes/elegance-couleur-plus/graphite.webp",
+        "alt": "Elégance Couleur Plus in graphite.",
+        "caption": "Graphite (RAL 7022)"
+      },
+      {
+        "src": "/gallery/finishes/elegance-couleur-plus/silver.webp",
+        "alt": "Elégance Couleur Plus in silver.",
+        "caption": "Silver (RAL 9006)"
+      }
+    ],
+    "sourceUrl": "https://www.heute-shoeshine.de/en/shoe-shine-machine/elegance-couleur",
+    "installations": [
+      {
+        "src": "/installations/elegance-couleur-plus-1440.webp",
+        "alt": "Graphite Elégance Couleur Plus in front of a wood-panelled wall at the Granite Club.",
+        "caption": "Granite Club",
+        "thumb": "/gallery/thumbs/installations/elegance-couleur-plus-1440.webp"
+      },
+      {
+        "src": "/gallery/locations/elegance-couleur-plus-four-seasons.webp",
+        "alt": "Graphite Elégance Couleur Plus along a hotel corridor at Four Seasons.",
+        "caption": "Four Seasons hotel corridor",
+        "thumb": "/gallery/thumbs/locations/elegance-couleur-plus-four-seasons.webp"
+      },
+      {
+        "src": "/gallery/locations/elegance-couleur-plus-office.webp",
+        "alt": "A silver Elégance Couleur Plus in front of glass office partitions.",
+        "caption": "Glass-fronted office",
+        "thumb": "/gallery/thumbs/locations/elegance-couleur-plus-office.webp"
+      }
+    ],
+    "videos": [
+      {
+        "src": "/gallery/videos/elegance-couleur-plus.mp4",
+        "poster": "/gallery/videos/elegance-couleur-plus.webp",
+        "alt": "The camera moves from a side view to the front of an installed dark cabinet, revealing its handle, foot mat and brush compartment.",
+        "caption": "Elégance Couleur Plus installation at Four Seasons"
+      }
+    ]
+  },
+  "elegance-nature": {
+    "finishes": [
+      {
+        "src": "/gallery/finishes/elegance-nature/black-wood-leather-top.webp",
+        "alt": "Elégance Nature in black wood with leather top.",
+        "caption": "Black wood with leather top",
+        "thumb": "/gallery/thumbs/finishes/elegance-nature/black-wood-leather-top.webp"
+      },
+      {
+        "src": "/gallery/finishes/elegance-nature/cherry.webp",
+        "alt": "Elégance Nature in cherry.",
+        "caption": "Cherry",
+        "thumb": "/gallery/thumbs/finishes/elegance-nature/cherry.webp"
+      },
+      {
+        "src": "/gallery/finishes/elegance-nature/dark-walnut.webp",
+        "alt": "Elégance Nature in dark walnut.",
+        "caption": "Dark walnut",
+        "thumb": "/gallery/thumbs/finishes/elegance-nature/dark-walnut.webp"
+      },
+      {
+        "src": "/gallery/finishes/elegance-nature/light-walnut.webp",
+        "alt": "Elégance Nature in light walnut.",
+        "caption": "Light walnut",
+        "thumb": "/gallery/thumbs/finishes/elegance-nature/light-walnut.webp"
+      },
+      {
+        "src": "/gallery/finishes/elegance-nature/mahogany.webp",
+        "alt": "Elégance Nature in mahogany.",
+        "caption": "Mahogany",
+        "thumb": "/gallery/thumbs/finishes/elegance-nature/mahogany.webp"
+      },
+      {
+        "src": "/gallery/finishes/elegance-nature/natural-beech.webp",
+        "alt": "Elégance Nature in natural beech.",
+        "caption": "Natural beech",
+        "thumb": "/gallery/thumbs/finishes/elegance-nature/natural-beech.webp"
+      }
+    ],
+    "sourceUrl": "https://www.heute-shoeshine.de/en/shoe-shine-machine/elegance-nature",
+    "installations": [
+      {
+        "src": "/gallery/locations/elegance-nature-condominium.webp",
+        "alt": "Wood-finished Elégance Nature on a hardwood floor beside a condominium window.",
+        "caption": "Condominium installation",
+        "thumb": "/gallery/thumbs/locations/elegance-nature-condominium.webp"
+      },
+      {
+        "src": "/gallery/locations/elegance-nature-brick-wall.webp",
+        "alt": "Wood-finished Elégance Nature on tile against a textured brick wall.",
+        "caption": "Tiled entrance",
+        "thumb": "/gallery/thumbs/locations/elegance-nature-brick-wall.webp"
+      }
+    ],
+    "videos": [
+      {
+        "src": "/gallery/videos/elegance-nature.mp4",
+        "poster": "/gallery/videos/elegance-nature.webp",
+        "alt": "A brown leather shoe meets the polishing brushes beneath the curved wood-finish housing.",
+        "caption": "Using the Elégance Nature in a condo"
+      }
+    ]
+  },
+  "elegance-nature-plus": {
+    "finishes": [
+      {
+        "src": "/gallery/finishes/elegance-nature-plus/cherry.webp",
+        "alt": "Elégance Nature Plus in cherry.",
+        "caption": "Cherry"
+      },
+      {
+        "src": "/gallery/finishes/elegance-nature-plus/dark-walnut.webp",
+        "alt": "Elégance Nature Plus in dark walnut.",
+        "caption": "Dark walnut"
+      },
+      {
+        "src": "/gallery/finishes/elegance-nature-plus/light-walnut.webp",
+        "alt": "Elégance Nature Plus in light walnut.",
+        "caption": "Light walnut",
+        "thumb": "/gallery/thumbs/finishes/elegance-nature-plus/light-walnut.webp"
+      },
+      {
+        "src": "/gallery/finishes/elegance-nature-plus/mahogany.webp",
+        "alt": "Elégance Nature Plus in mahogany.",
+        "caption": "Mahogany"
+      },
+      {
+        "src": "/gallery/finishes/elegance-nature-plus/natural-beech.webp",
+        "alt": "Elégance Nature Plus in natural beech.",
+        "caption": "Natural beech"
+      }
+    ],
+    "sourceUrl": "https://www.heute-shoeshine.de/en/shoe-shine-machine/elegance-nature",
+    "installations": [
+      {
+        "src": "/gallery/locations/elegance-nature-plus-club.webp",
+        "alt": "Wood-grain Elégance Nature Plus set between two doorways at a club.",
+        "caption": "Club installation",
+        "thumb": "/gallery/thumbs/locations/elegance-nature-plus-club.webp"
+      }
+    ],
+    "videos": [
+      {
+        "src": "/gallery/videos/elegance-nature-plus.mp4",
+        "poster": "/gallery/videos/elegance-nature-plus.webp",
+        "alt": "A black shoe passes beneath the brushes at the base of the tall wood-grain cabinet.",
+        "caption": "Elégance Nature Plus in use"
+      }
+    ]
+  },
+  "cosmo-plus": {
+    "finishes": [
+      {
+        "src": "/gallery/finishes/cosmo-plus/black.webp",
+        "alt": "Cosmo Plus in black.",
+        "caption": "Black (RAL 9005)"
+      },
+      {
+        "src": "/gallery/finishes/cosmo-plus/blue.webp",
+        "alt": "Cosmo Plus in blue.",
+        "caption": "Blue (RAL 5013)"
+      },
+      {
+        "src": "/gallery/finishes/cosmo-plus/bordeaux.webp",
+        "alt": "Cosmo Plus in bordeaux.",
+        "caption": "Bordeaux (RAL 3004)"
+      },
+      {
+        "src": "/gallery/finishes/cosmo-plus/graphite.webp",
+        "alt": "Cosmo Plus in graphite.",
+        "caption": "Graphite (RAL 7022)"
+      },
+      {
+        "src": "/gallery/finishes/cosmo-plus/light-ivory.webp",
+        "alt": "Cosmo Plus in light ivory.",
+        "caption": "Light ivory (RAL 1015)"
+      },
+      {
+        "src": "/gallery/finishes/cosmo-plus/silver.webp",
+        "alt": "Cosmo Plus in silver.",
+        "caption": "Silver (RAL 9006)"
+      },
+      {
+        "src": "/gallery/finishes/cosmo-plus/white.webp",
+        "alt": "Cosmo Plus in white.",
+        "caption": "White (RAL 9016)"
+      }
+    ],
+    "sourceUrl": "https://www.heute-shoeshine.de/en/shoe-shine-machine/cosmo",
+    "installations": [
+      {
+        "src": "/gallery/locations/cosmo-plus-toronto-hunt.webp",
+        "alt": "Silver Cosmo Plus with its curved handle beside woodwork at the Toronto Hunt Club.",
+        "caption": "Toronto Hunt Club",
+        "thumb": "/gallery/thumbs/locations/cosmo-plus-toronto-hunt.webp"
+      },
+      {
+        "src": "/gallery/locations/cosmo-plus-novotel.webp",
+        "alt": "Cosmo Plus set into the corner of a Novotel hotel corridor.",
+        "caption": "Novotel corridor",
+        "thumb": "/gallery/thumbs/locations/cosmo-plus-novotel.webp"
+      }
+    ],
+    "videos": [
+      {
+        "src": "/gallery/videos/cosmo-plus.mp4",
+        "poster": "/gallery/videos/cosmo-plus.webp",
+        "alt": "A visitor holds the top grip and works a shoe under the brushes of a silver machine on a carpeted floor.",
+        "caption": "Using the Cosmo Plus at Novotel"
+      }
+    ]
+  }
+}

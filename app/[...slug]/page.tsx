@@ -4,7 +4,11 @@ import {notFound,permanentRedirect} from "next/navigation";
 import {cities,cityBySlug,facilities,facilityBySlug,guideBySlug,guides,machineBySlug,machines,operatingManual} from "../content";
 import {SiteShell} from "../site-shell";
 import styles from "../interior.module.css";
+import galleryData from "../machine-galleries.json";
+import { MachineGallery, type MachineMedia } from "../machine-gallery";
 import {email,phoneDisplay,phoneHref} from "../site-data";
+
+const galleries: Record<string, MachineMedia> = galleryData;
 
 type Props={params:Promise<{slug:string[]}>;searchParams?:Promise<Record<string,string|string[]|undefined>>};
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -149,7 +153,7 @@ function MachineDetails({machine}: {machine: (typeof machines)[number]}) {
         </dd></div>
         <div><dt>Brush configuration</dt><dd>{specs.brushes}</dd></div>
         <div><dt>Format</dt><dd>{format}</dd></div>
-        <div><dt>Finish range</dt><dd>{colours}</dd></div>
+        <div><dt>Finish range</dt><dd><a className={styles.noteLink} href="#finishes">{colours}</a></dd></div>
         <div><dt>Typical locations</dt><dd>{ideal.join(", ")}</dd></div>
       </dl>
       <p className={styles.specReferences}><a className={styles.inlineLink} href={specs.sourceUrl}>HEUTE specifications for {name}</a></p>
@@ -165,6 +169,8 @@ function MachineDetails({machine}: {machine: (typeof machines)[number]}) {
 
 function MachinePage({slug}:{slug:string}) {
   const m=machineBySlug.get(slug)!;
+  const gallery = galleries[m.slug];
+  const productImages = Array.from(new Set([m.image, ...gallery.finishes.map(item => item.src), ...gallery.installations.map(item => item.src)]));
   const faq:Array<[string,string]>=[
     ["Where can the "+m.name+" be placed?",m.ideal.join(", ")+" are typical locations. Check nearby power, usable floor space and clearance for people passing through."],
     ["What should I confirm before ordering?","Ask for current dimensions, available finishes, polish configuration and delivery timing for your facility."],
@@ -173,12 +179,13 @@ function MachinePage({slug}:{slug:string}) {
   return <SiteShell><main id="main-content" tabIndex={-1}>
     <Breadcrumbs items={[["HOME","/"],["MACHINES","/automatic-shoe-polishing-machines"],[m.name]]}/>
     <InnerHero eyebrow={m.format} title={m.name} intro={m.intro} image={m.image}>
-      <div className="hero-actions"><a className="button gold" href={pricingHref(m.slug)}>Request {m.name} pricing</a><a className={styles.inlineLink} href="/automatic-shoe-polishing-machines#compare-models">Compare models</a></div>
+      <div className="hero-actions"><a className="button gold" href={pricingHref(m.slug)}>Request {m.name} pricing</a><a className={styles.inlineLink} href="#gallery">View gallery</a><a className={styles.inlineLink} href="/automatic-shoe-polishing-machines#compare-models">Compare models</a></div>
     </InnerHero>
     <MachineDetails machine={m}/>
+    <MachineGallery name={m.name} media={gallery}/>
     <FAQ eyebrow="Buying guide" title={m.name+" questions"} items={faq}/>
     <CTA title={"Get a quote for the "+m.name} interest={m.slug}/>
-    <JsonLd data={{"@context":"https://schema.org","@type":"Product",name:m.name,description:m.intro,image:base+m.image,brand:{"@type":"Brand",name:"ShoeShiner"},url:base+"/machines/"+m.slug}}/>
+    <JsonLd data={{"@context":"https://schema.org","@type":"Product",name:m.name,description:m.intro,image:productImages.map(src => base + src),brand:{"@type":"Brand",name:"ShoeShiner"},url:base+"/machines/"+m.slug}}/>
     <JsonLd data={{"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}}/>
   </main></SiteShell>
 }
