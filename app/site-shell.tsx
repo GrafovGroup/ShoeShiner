@@ -32,6 +32,7 @@ function Header() {
 const footerGroups = [
   { title: "Products & support", links: [
     ["Compare machines", "/automatic-shoe-polishing-machines"],
+    ["Downloads", "/downloads"],
     ["Polishing cream", "/shoe-polish-and-shine-cream-refill"],
     ["Facility signs", "/shoe-polishing-signs"],
     ["Replacement parts", "/replacement-parts-for-shoe-shine-machines"],
