@@ -1,5 +1,6 @@
 import { machineBySlug } from "./content";
 import { SiteShell } from "./site-shell";
+import { HomeInstallations } from "./home-installations";
 import styles from "./home.module.css";
 
 export { homeMetadata as metadata } from "./seo";
@@ -95,6 +96,8 @@ export default function Home() {
             })}
           </div>
         </section>
+
+        <HomeInstallations />
 
         <section className={styles.buyers} aria-labelledby="buyer-title">
           <div className={styles.buyersInner}>

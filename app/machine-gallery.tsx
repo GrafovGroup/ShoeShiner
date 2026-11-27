@@ -4,6 +4,7 @@ import { useRef, useState, type MouseEvent } from "react";
 import styles from "./machine-gallery.module.css";
 
 export type GalleryPhoto = {
+  id?: string;
   src: string;
   thumb?: string;
   alt: string;
@@ -61,7 +62,7 @@ export function MachineGallery({name, media}: {name: string; media: MachineMedia
             {groupItems.map((item: GalleryItem) => {
               const isVideo = isClip(item);
               return <li key={item.src}>
-                <a className={styles.card} href={item.src} onClick={event => open(event, item)}
+                <a id={item.id} className={styles.card} href={item.src} onClick={event => open(event, item)}
                   aria-haspopup="dialog" aria-label={(isVideo ? "Play video: " : "Enlarge photo: ")+item.caption}>
                   <span className={[styles.frame, id === "finishes" && styles.studio].filter(Boolean).join(" ")}>
                     <img src={item.thumb || (isVideo ? item.poster : item.src)} alt={item.alt} loading="lazy" decoding="async" />

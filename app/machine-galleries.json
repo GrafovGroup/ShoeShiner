@@ -48,7 +48,8 @@
         "src": "/installations/ellipse-plus-1440.webp",
         "alt": "Brushed-steel Ellipse Plus beside a mirror in a tiled alcove.",
         "caption": "Bayview Village",
-        "thumb": "/gallery/thumbs/installations/ellipse-plus-1440.webp"
+        "thumb": "/gallery/thumbs/installations/ellipse-plus-1440.webp",
+        "id": "photo-bayview-village"
       },
       {
         "src": "/gallery/locations/ellipse-plus-yorkdale.webp",
@@ -137,7 +138,8 @@
         "src": "/gallery/locations/polifix-2-eaton-centre.webp",
         "alt": "Polifix 2 on a marble floor below patterned wall panels at CF Toronto Eaton Centre.",
         "caption": "CF Toronto Eaton Centre",
-        "thumb": "/gallery/thumbs/locations/polifix-2-eaton-centre.webp"
+        "thumb": "/gallery/thumbs/locations/polifix-2-eaton-centre.webp",
+        "id": "photo-eaton-centre"
       },
       {
         "src": "/gallery/locations/polifix-2-yonge.webp",
@@ -400,7 +402,8 @@
         "src": "/gallery/videos/elegance-couleur-plus.mp4",
         "poster": "/gallery/videos/elegance-couleur-plus.webp",
         "alt": "The camera moves from a side view to the front of an installed dark cabinet, revealing its handle, foot mat and brush compartment.",
-        "caption": "Elégance Couleur Plus installation at Four Seasons"
+        "caption": "Elégance Couleur Plus installation at Four Seasons",
+        "id": "video-four-seasons"
       }
     ]
   },
@@ -572,7 +575,8 @@
         "src": "/gallery/videos/cosmo-plus.mp4",
         "poster": "/gallery/videos/cosmo-plus.webp",
         "alt": "A visitor holds the top grip and works a shoe under the brushes of a silver machine on a carpeted floor.",
-        "caption": "Using the Cosmo Plus at Novotel"
+        "caption": "Using the Cosmo Plus at Novotel",
+        "id": "video-novotel"
       }
     ]
   }

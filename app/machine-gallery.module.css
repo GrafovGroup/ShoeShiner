@@ -53,7 +53,8 @@
   margin: 0;
 }
 .grid li { min-width: 0; }
-.card { display: block; width: 100%; cursor: zoom-in; }
+.card { display: block; width: 100%; cursor: zoom-in; scroll-margin-block: clamp(1rem, 4vh, 3rem); }
+.card:target .frame { outline: 2px solid #94712f; outline-offset: 2px; }
 .card:hover .caption, .card:focus-visible .caption { text-decoration: underline; text-underline-offset: .2em; }
 .frame {
   position: relative;
