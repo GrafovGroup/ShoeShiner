@@ -111,6 +111,16 @@
   color: #48504c;
 }
 
+.comparisonDownloads {
+  display: inline-block;
+  margin-top: .5rem;
+  padding-block: .25rem;
+  color: #473a20;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+
 .modelTable {
   width: 100%;
   margin-bottom: 1.25rem;

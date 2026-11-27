@@ -11,17 +11,21 @@ import { BrushPhotos, FactoryFilm, RefillDemo } from "../product-media";
 import galleryData from "../machine-galleries.json";
 import { MachineGallery, type MachineMedia } from "../machine-gallery";
 import { MachineDownloads } from "../machine-downloads";
+import { DownloadLibrary } from "../download-library";
 import {email,phoneDisplay,phoneHref} from "../site-data";
 
 const galleries: Record<string, MachineMedia> = galleryData;
+const sectionImages: Record<string, string> = {
+  installations: "/gallery/locations/polifix-2-eaton-centre.webp",
+  downloads: "/downloads/spec-sheet-preview.webp",
+};
 
 type Props={params:Promise<{slug:string[]}>;searchParams?:Promise<Record<string,string|string[]|undefined>>};
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const path = "/" + slug.join("/");
   if (slug.length === 1 && Object.hasOwn(pageSummaries, slug[0])) {
-    const image = path === "/installations" ? "/gallery/locations/polifix-2-eaton-centre.webp" : undefined;
-    return pageMetadata(path, ...pageSummaries[slug[0]], image);
+    return pageMetadata(path, ...pageSummaries[slug[0]], sectionImages[slug[0]]);
   }
 
   if (slug.length === 2) {
@@ -103,7 +107,10 @@ function MachinesPage() {
     <section className={styles.comparison} id="compare-models" aria-labelledby="comparison-heading">
       <div className={styles.sectionIntro}>
         <h2 id="comparison-heading">Compare {machines.length} models</h2>
-        <p id="comparison-note">Dimensions are width × depth × height. Round models use diameter (Ø) × height. Where HEUTE’s model listing and operating manual differ, both figures appear in the row.</p>
+        <div>
+          <p id="comparison-note">Dimensions are width × depth × height. Round models use diameter (Ø) × height. Where HEUTE’s model listing and operating manual differ, both figures appear in the row.</p>
+          <a className={styles.comparisonDownloads} href="/downloads">Browse all spec sheets and manuals</a>
+        </div>
       </div>
       <table className={styles.modelTable} role="table" aria-labelledby="comparison-heading" aria-describedby="comparison-note">
         <thead role="rowgroup"><tr role="row">
@@ -118,6 +125,7 @@ function MachinesPage() {
                 <img src={m.image} alt="" loading="lazy" width={56} height={64}/>
                 <div>
                   <a className={styles.modelName} href={"/machines/"+m.slug}>{m.name}</a>
+                  <a className={styles.specSource} href={"/downloads?model=" + m.slug} aria-label={m.name + " spec sheet and manuals"}>Spec sheet &amp; manuals</a>
                   <a className={styles.specSource} href={m.specs.sourceUrl} aria-label={m.name+" specification source"}>Specification source</a>
                 </div>
               </div>
@@ -326,6 +334,13 @@ export default async function CatchAll({params,searchParams}:Props){const {slug}
   if(path==="blog")permanentRedirect("/guides");
   if(Object.hasOwn(legacyCities, path))permanentRedirect("/locations/"+legacyCities[path]);
   if(path==="automatic-shoe-polishing-machines")return <MachinesPage/>;
+  if(path==="downloads") {
+    const query = await searchParams;
+    return <SiteShell><main id="main-content" tabIndex={-1}>
+      <Breadcrumbs items={[["Home","/"],["Downloads"]]}/>
+      <DownloadLibrary model={query?.model} type={query?.type} />
+    </main></SiteShell>;
+  }
   if(slug[0]==="machines"&&slug[1]&&machineBySlug.has(slug[1]))return <MachinePage slug={slug[1]}/>;
   if(path==="supplies")return <SuppliesPage/>;
   if(path==="shoe-polish-and-shine-cream-refill")return <SupplyPage type="polish"/>;

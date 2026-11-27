@@ -8,6 +8,7 @@ export const pageSummaries: Record<string, [string, string]> = {
   "automatic-shoe-polishing-machines":["Automatic Shoe Shine Machines in Canada","Compare automatic shoe shine machines for offices, hotels, clubs, airports and commercial facilities across Canada."],
   supplies:["Shoe Shine Polish, Signage & Replacement Parts","Polish cream, wayfinding signs, replacement parts and ownership support for commercial automatic shoe shine machines."],
   installations:["Shoe Shine Machine Installations","Browse real installation photos and videos of commercial shoe shine machines. Filter by machine model or facility type."],
+  downloads:["Shoe Shine Machine Spec Sheets & Operating Manuals","Download ShoeShiner specification sheets and HEUTE operating manuals. Filter PDFs by machine model and document type for all 12 shoe polishing machines."],
   facilities:["Shoe Shine Machines for Commercial Facilities","Plan automatic shoe shine machine selection and placement for offices, hotels, clubs, transport and event facilities."],
   locations:["Automatic Shoe Shine Machines Across Canada","Commercial automatic shoe shine machines, supplies and facility planning for major Canadian markets."],
   guides:["Commercial Shoe Shine Machine Guides","Practical guidance for choosing, placing and maintaining an automatic shoe shine machine in a commercial facility."],

@@ -1,21 +1,12 @@
 import type { Machine } from "./content";
 import { operatingManual } from "./content";
-import documentIndex from "./machine-document-index.json";
-import { currentManualFile, earlierManualFile } from "./manual-downloads";
+import { machineDocuments, currentManual, earlierManual } from "./machine-documents";
 import styles from "./machine-downloads.module.css";
-
-const documents: Record<string, { pages: number; kilobytes: number; servicePage: number }> = documentIndex;
-const familyNotes: Record<string, string> = {
-  "ellipse": "Use the instructions for the three-brush Ellipse without a polish dispenser.",
-  "ellipse-plus": "Use the instructions for the Ellipse with a polish dispenser.",
-  "quadro-plus": "Use the instructions for the Quadro with a polish dispenser.",
-  "polifix-4": "Page 23 covers Polifix 4 brush service. The manual’s dimensions table describes the earlier Polifix 4 Super cabinet.",
-};
 
 export function MachineDownloads({ machine }: { machine: Machine }) {
   const { slug, name } = machine;
-  const { pages, kilobytes, servicePage } = documents[slug];
-  const sheet = slug + "-spec-sheet.pdf";
+  const sheet = machineDocuments(slug);
+  const { pages, kilobytes, servicePage } = sheet;
   return (
     <section className={styles.section} id="downloads" tabIndex={-1} aria-labelledby="downloads-title">
       <h2 id="downloads-title">Spec sheet &amp; manuals</h2>
@@ -24,23 +15,23 @@ export function MachineDownloads({ machine }: { machine: Machine }) {
           <h3>{name} specification sheet</h3>
           <p>Dimensions, electrical requirements and brush configuration for the {name}.</p>
           <p className={styles.meta}>PDF · English · {pages} {pages === 1 ? "page" : "pages"} · {kilobytes} KB</p>
-          <a className={styles.download} href={"/downloads/spec-sheets/" + sheet} download={sheet}
+          <a className={styles.download} href={sheet.href} download={sheet.file}
             aria-label={"Download " + name + " specification sheet (PDF)"}>Download spec sheet</a>
         </article>
         <article>
           <h3>HEUTE operating manual</h3>
-          <p>{familyNotes[slug] ?? "Setup, operation, cleaning and brush replacement for your machine."}{" "}
+          <p>{sheet.familyNote ?? "Setup, operation, cleaning and brush replacement for your machine."}{" "}
             <a className={styles.pageLink} href={operatingManual + "#page=" + servicePage}>Brush service, p. {servicePage}</a>
           </p>
-          <p className={styles.meta}>May 2026 · PDF · 3.2 MB<br />English pp. 16–27 · Français pp. 28–39</p>
-          <a className={styles.download} href={"/downloads/manuals/" + currentManualFile} download={currentManualFile}
+          <p className={styles.meta}>{currentManual.edition} · PDF · {currentManual.size}<br />{currentManual.languages}</p>
+          <a className={styles.download} href={currentManual.href} download={currentManual.file}
             aria-label={"Download HEUTE operating manual for " + name + " (PDF)"}>Download operating manual</a>
-          {slug !== "polifix-4" && (
+          {sheet.hasEarlierManual && (
             <details className={styles.archive}>
               <summary>Earlier English edition</summary>
               <p>For machines supplied with version 4.0. Check the edition delivered with your machine.</p>
-              <a className={styles.pageLink} href={"/downloads/manuals/" + earlierManualFile} download={earlierManualFile}>
-                Download April 2016 manual (PDF · 1.3 MB)
+              <a className={styles.pageLink} href={earlierManual.href} download={earlierManual.file}>
+                Download {earlierManual.edition} manual (PDF · {earlierManual.size})
               </a>
             </details>
           )}

@@ -1,0 +1,91 @@
+.page { background: #faf9f6; color: #232821; }
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.2rem 2.5rem;
+  padding: clamp(2rem, 3.8vw, 4.2rem) var(--site-gutter);
+  background: #252b24;
+  color: #faf9f4;
+}
+.intro h1 {
+  margin: 0;
+  font: 400 clamp(2.8rem, 5.4vw, 5.6rem)/1.02 Georgia, "Times New Roman", serif;
+  letter-spacing: -.054em;
+}
+.intro p { margin: .85rem 0 0; max-width: 52ch; color: #e0e2d8; font-size: clamp(1rem, 1.4vw, 1.15rem); }
+.compare, .clear, .file, .service { font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }
+.compare { color: #f0d291; }
+.collection { padding: clamp(1.45rem, 3vw, 3rem) var(--site-gutter) clamp(3.5rem, 7vw, 7rem); }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .9rem clamp(1rem, 2vw, 2rem);
+  padding-bottom: clamp(1.2rem, 2vw, 1.75rem);
+  border-bottom: 1px solid #bec4b9;
+}
+.filters label { display: grid; gap: .35rem; min-width: min(14rem, 100%); font-size: .95rem; font-weight: 650; }
+.filters select, .filters button {
+  min-height: 2.85rem;
+  border: 1px solid #8c9587;
+  border-radius: 3px;
+  padding: .5rem .85rem;
+  font: inherit;
+}
+.filters select {
+  appearance: none;
+  background: white;
+  color: #232821;
+  font-weight: 400;
+  padding-right: 2.45rem;
+  background-image: linear-gradient(45deg, transparent 50%, #485140 50%), linear-gradient(135deg, #485140 50%, transparent 50%);
+  background-position: right 1rem top 52%, right .7rem top 52%;
+  background-size: .31rem .31rem;
+  background-repeat: no-repeat;
+}
+.filters button { background: #e8c780; border-color: #e8c780; color: #24251e; padding-inline: 1.35rem; font-weight: 650; cursor: pointer; }
+.filters button:hover { background: #f0d498; }
+.clear, .file, .service { color: #384a36; }
+.clear, .file { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.count { margin: 1rem 0 clamp(1.25rem, 2.6vw, 2.3rem); color: #4e584a; font-size: .96rem; }
+.split { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 4.6vw, 5rem); }
+.sheets h2, .manuals h2 {
+  margin: 0 0 1rem;
+  font: 400 clamp(1.65rem, 2.7vw, 2.5rem)/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing: -.035em;
+}
+.sheetList { margin: 0; padding: 0; list-style: none; }
+.sheetList li { display: grid; grid-template-columns: 3.5rem minmax(0,1fr) auto; gap: .4rem 1rem; align-items: center; padding: .65rem 0; border-top: 1px solid #cdd2c8; }
+.sheetList img { width: 3.5rem; height: 3.5rem; object-fit: contain; background: white; }
+.sheetList h3, .editions h3 { margin: 0; font-size: clamp(1.05rem, 1.4vw, 1.23rem); font-weight: 650; letter-spacing: -.016em; line-height: 1.25; }
+.meta { margin: .18rem 0 0; color: #586052; font-size: .91rem; }
+.file { width: fit-content; }
+.service { display: inline-block; margin-top: .45rem; }
+.editions { display: grid; gap: 1rem; }
+.editions article { display: grid; justify-items: start; align-content: start; padding: clamp(1rem, 2vw, 1.55rem); background: #eeefe8; border: 1px solid #ced3c7; }
+.editions p:not(.meta) { margin: .65rem 0 0; max-width: 57ch; }
+.editions .file { margin-top: .4rem; }
+.results .editions { grid-template-columns: repeat(auto-fit, minmax(min(23rem,100%),1fr)); }
+.results .sheetList { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 clamp(2rem,4vw,4.5rem); }
+.page :is(a,button,select):focus-visible { outline: 3px solid #9e772f; outline-offset: 3px; }
+.intro a:focus-visible { outline-color: #f2d492; }
+@media (min-width: 94rem) {
+  .split { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .sheetList { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 clamp(1.3rem,2.6vw,3.2rem); }
+}
+@media (max-width: 54rem) {
+  .split { grid-template-columns: minmax(0, 1fr); gap: 2.35rem; }
+  .editions { grid-template-columns: repeat(auto-fit, minmax(min(20rem,100%),1fr)); }
+  .results .sheetList { display: block; }
+}
+@media (max-width: 37rem) {
+  .intro { gap: .75rem; }
+  .filters { gap: .8rem 1rem; }
+  .filters label { flex: 1 1 100%; min-width: 0; }
+  .sheetList li { grid-template-columns: 2.65rem minmax(0,1fr) auto; column-gap: .6rem; }
+  .sheetList img { width: 2.65rem; height: 3rem; }
+  .sheetList .file { font-size: .94rem; }
+}
+@media (forced-colors: active) { .filters select { appearance: auto; } }
