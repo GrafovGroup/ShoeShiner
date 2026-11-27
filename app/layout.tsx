@@ -6,7 +6,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: "ShoeShiner",
-  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+  icons: {
+    icon: { url: "/favicon.svg?v=2", type: "image/svg+xml" },
+    shortcut: "/favicon.ico?v=2",
+  },
 };
 
 const organizationId = siteOrigin + "/#organization";

@@ -1,0 +1,48 @@
+.supply, .factory, .howItWorks {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 6rem);
+  padding: clamp(2.5rem, 5vw, 5.5rem) var(--site-gutter);
+}
+.supply, .howItWorks { background: #faf9f5; }
+.factory { background: #262c26; color: #fafaf4; }
+.copy h2 {
+  margin: 0;
+  font-size: clamp(2rem, 3.7vw, 3.8rem);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.copy > p:not(:first-child) {
+  margin: 1rem 0 0;
+  max-width: 56ch;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.factory .copy p { color: #e0e3d9; }
+.copy ul { margin: 1.25rem 0 0; padding-left: 1.25rem; list-style: disc; }
+.copy li + li { margin-top: .35rem; }
+.supply figure { margin: 0; }
+.refill { width: min(100%, 19rem); justify-self: center; }
+.refill video, .factory video { display: block; width: 100%; height: auto; background: #20241e; }
+.player { position: relative; min-width: 0; }
+.playButton { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; cursor: pointer; background: transparent; }
+.playButton:focus-visible { outline: 3px solid #e9c780; outline-offset: 3px; }
+.playIcon, .loadingText { display: grid; place-items: center; background: #171c17ef; color: white; border: 2px solid white; }
+.playIcon { width: 3.4rem; height: 3.4rem; border-radius: 50%; }
+.playIcon::after { content: ""; margin-left: .2rem; border-block: .52rem solid transparent; border-left: .85rem solid white; }
+.playButton:hover .playIcon { background: #383e34; }
+.loadingText { border-radius: .3rem; padding: .5rem 1rem; }
+.refill figcaption { margin-top: .65rem; color: #48504b; font-size: .95rem; line-height: 1.45; }
+.brushPair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.65rem,1.5vw,1.5rem); }
+.brushPair figure { background: white; border: 1px solid #d8d9d0; }
+.brushPair img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+.brushPair figcaption { display: grid; gap: .15rem; padding: .8rem clamp(.65rem,1.5vw,1.15rem); border-top: 1px solid #e3e4dd; }
+.brushPair figcaption span { color: #535951; font-size: .95rem; }
+.howItWorks img { width: 100%; height: auto; background: white; }
+@media (max-width: 760px) {
+  .supply, .factory, .howItWorks { grid-template-columns: minmax(0,1fr); }
+  .refill { justify-self: start; }
+}

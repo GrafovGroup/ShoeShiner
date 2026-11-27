@@ -6,6 +6,8 @@ import {SiteShell} from "../site-shell";
 import { InstallationBrowser } from "../installation-browser";
 import { installationItems, installationMachines } from "../installation-collection";
 import styles from "../interior.module.css";
+import mediaStyles from "../product-media.module.css";
+import { BrushPhotos, FactoryFilm, RefillDemo } from "../product-media";
 import galleryData from "../machine-galleries.json";
 import { MachineGallery, type MachineMedia } from "../machine-gallery";
 import {email,phoneDisplay,phoneHref} from "../site-data";
@@ -186,6 +188,7 @@ function MachinePage({slug}:{slug:string}) {
     </InnerHero>
     <MachineDetails machine={m}/>
     <MachineGallery name={m.name} media={gallery}/>
+    {m.slug === "ellipse" && <FactoryFilm model="Ellipse" />}
     <FAQ eyebrow="Buying guide" title={m.name+" questions"} items={faq}/>
     <CTA title={"Get a quote for the "+m.name} interest={m.slug}/>
     <JsonLd data={{"@context":"https://schema.org","@type":"Product",name:m.name,description:m.intro,image:productImages.map(src => base + src),brand:{"@type":"Brand",name:"ShoeShiner"},url:base+"/machines/"+m.slug}}/>
@@ -200,7 +203,37 @@ const supplyCards=[
   {slug:"shoe-shine-machines-warranty",name:"Warranty support",copy:"Review the stated machine warranty, parts availability and ownership requirements.",image:"/legacy-assets/shoeshiner-warrant-db5ea0aa37.jpg"},
 ];
 function SuppliesPage(){return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["SUPPLIES & PARTS"]]}/><InnerHero eyebrow="KEEP THE AMENITY READY" title="Shoe polish, signs and replacement parts" intro="Find compatible polish, replacement components, facility signage and warranty information for your machine." image="/legacy-assets/shoeshiner-polish-97a47dc373.png"/><section className="section"><div className="supply-grid">{supplyCards.map(x=><a href={"/"+x.slug} key={x.slug}><div><img loading="lazy" src={x.image} alt={x.name}/></div><h2>{x.name}</h2><p>{x.copy}</p><b>View details</b></a>)}</div></section><CTA/></main></SiteShell>}
-function SupplyPage({type}:{type:"polish"|"signs"|"parts"|"warranty"}){const data={polish:{eyebrow:"POLISHING CREAM",title:"Shoe polish refills",intro:"Neutral and black polishing cream options for compatible automatic shoe shine machines.",image:"/legacy-assets/shoeshiner-polish-f93a282233.png",heading:"Which polish should I order?",copy:"Shoe cream helps restore appearance, condition leather and create a polished finish. Confirm compatibility, colour and refill requirements before ordering.",items:["Neutral cream option","Black cream option","Commercial refill planning"]},signs:{eyebrow:"FACILITY WAYFINDING",title:"Shoe shine machine signs",intro:"Black, white and grey signage options for automatic shoe shine machine locations.",image:"/legacy-assets/shoeshiner-signs-d427053362.jpg",heading:"Where should the sign go?",copy:"A machine can be missed when it blends into the lobby. Use a sign that fits the interior and position it where guests can understand the amenity before reaching it.",items:["Black sign option","White sign option","Grey sign option"]},parts:{eyebrow:"OWNERSHIP SUPPORT",title:"Replacement parts for shoe shine machines",intro:"Request brushes, pumps and other compatible parts for commercial automatic shoe shine machines.",image:"/legacy-assets/shoeshiner-replace-c933a2e04f.jpg",heading:"How do I request a part?",copy:"For a parts inquiry, identify the machine model and describe the visible wear, damage or operating issue. Photos can help narrow the requirement before the correct part is confirmed.",items:["Brush inquiries","Pump and dispensing components","Model-specific replacement parts"]},warranty:{eyebrow:"PRODUCT SUPPORT",title:"Machine warranty and parts availability",intro:"ShoeShiner states a three-year machine warranty and twenty-year spare-part availability.",image:"/legacy-assets/shoeshiner-warrant-db5ea0aa37.jpg",heading:"Protect the machine with correct use and maintenance.",copy:"Improper installation, misuse and insufficient maintenance can affect warranty coverage. Review the manufacturer’s terms and model-specific instructions for the applicable machine.",items:["3-year machine warranty","20-year spare-part availability","Model-specific terms apply"]}}[type];return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["SUPPLIES","/supplies"],[data.eyebrow]]}/><InnerHero eyebrow={data.eyebrow} title={data.title} intro={data.intro} image={data.image}><div className="hero-actions"><a className="button gold" href={pricingHref(type)}>Ask about {supplyInterests[type].toLowerCase()}</a></div></InnerHero><section className="section detail-grid"><div><p className="eyebrow dark">WHAT TO CONFIRM</p><h2>{data.heading}</h2><p>{data.copy}</p></div><aside><h2>INCLUDE IN YOUR REQUEST</h2>{data.items.map(x=><span key={x}>{x}</span>)}</aside></section><CTA title={"Ask about "+supplyInterests[type].toLowerCase()} interest={type}/></main></SiteShell>}
+function SupplyPage({type}:{type:"polish"|"signs"|"parts"|"warranty"}){const data={polish:{eyebrow:"POLISHING CREAM",title:"Shoe polish refills",intro:"Neutral and black polishing cream options for compatible automatic shoe shine machines.",image:"/legacy-assets/shoeshiner-polish-f93a282233.png",heading:"Which polish should I order?",copy:"Shoe cream helps restore appearance, condition leather and create a polished finish. Confirm compatibility, colour and refill requirements before ordering.",items:["Neutral cream option","Black cream option","Commercial refill planning"]},signs:{eyebrow:"FACILITY WAYFINDING",title:"Shoe shine machine signs",intro:"Black, white and grey signage options for automatic shoe shine machine locations.",image:"/legacy-assets/shoeshiner-signs-d427053362.jpg",heading:"Where should the sign go?",copy:"A machine can be missed when it blends into the lobby. Use a sign that fits the interior and position it where guests can understand the amenity before reaching it.",items:["Black sign option","White sign option","Grey sign option"]},parts:{eyebrow:"OWNERSHIP SUPPORT",title:"Replacement parts for shoe shine machines",intro:"Request brushes, pumps and other compatible parts for commercial automatic shoe shine machines.",image:"/legacy-assets/shoeshiner-replace-c933a2e04f.jpg",heading:"How do I request a part?",copy:"For a parts inquiry, identify the machine model and describe the visible wear, damage or operating issue. Photos can help narrow the requirement before the correct part is confirmed.",items:["Brush inquiries","Pump and dispensing components","Model-specific replacement parts"]},warranty:{eyebrow:"PRODUCT SUPPORT",title:"Machine warranty and parts availability",intro:"ShoeShiner states a three-year machine warranty and twenty-year spare-part availability.",image:"/legacy-assets/shoeshiner-warrant-db5ea0aa37.jpg",heading:"Protect the machine with correct use and maintenance.",copy:"Improper installation, misuse and insufficient maintenance can affect warranty coverage. Review the manufacturer’s terms and model-specific instructions for the applicable machine.",items:["3-year machine warranty","20-year spare-part availability","Model-specific terms apply"]}}[type];
+  const resource = type === "polish" ? <RefillDemo /> : type === "parts" ? <BrushPhotos /> : null;
+  return <SiteShell><main id="main-content" tabIndex={-1}>
+    <Breadcrumbs items={[["HOME","/"],["SUPPLIES","/supplies"],[data.eyebrow]]}/>
+    <InnerHero eyebrow={data.eyebrow} title={data.title} intro={data.intro} image={data.image}>
+      <div className="hero-actions">
+        <a className="button gold" href={pricingHref(type)}>Ask about {supplyInterests[type].toLowerCase()}</a>
+        {type === "polish" && <a className={styles.inlineLink} href="#refill-demo">Watch the refill demo</a>}
+        {type === "parts" && <a className={styles.inlineLink} href="#brush-photos">View brush photos</a>}
+      </div>
+    </InnerHero>
+    {resource ? (
+      <section className={mediaStyles.supply} aria-labelledby="supply-details">
+        <div className={mediaStyles.copy}>
+          <h2 id="supply-details">{data.heading}</h2>
+          <p>{data.copy}</p>
+          {type === "parts" && <p>For a polishing brush, include the part number shown with the photo and your machine model.</p>}
+          <ul>{data.items.map(item => <li key={item}>{item}</li>)}</ul>
+        </div>
+        {resource}
+      </section>
+    ) : (
+      <section className="section detail-grid">
+        <div><p className="eyebrow dark">WHAT TO CONFIRM</p><h2>{data.heading}</h2><p>{data.copy}</p></div>
+        <aside><h2>INCLUDE IN YOUR REQUEST</h2>{data.items.map(x => <span key={x}>{x}</span>)}</aside>
+      </section>
+    )}
+    <CTA title={"Ask about "+supplyInterests[type].toLowerCase()} interest={type}/>
+  </main></SiteShell>
+}
+
 
 function FacilitiesPage(){return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["FACILITIES"]]}/><InnerHero eyebrow="COMMERCIAL APPLICATIONS" title="Shoe shine machines by facility type" intro="The best model and placement depend on traffic, dwell time, interior finish and who will maintain the amenity." image="/legacy-assets/shoeshiner-about-o-c82c1eabc2.jpg"/><section className="section"><div className="facility-grid wide">{facilities.map(f=><a href={"/facilities/"+f.slug} key={f.slug}><div><img loading="lazy" src={f.image} alt=""/></div><span>{f.eyebrow}</span><h2>{f.name}</h2><p>{f.intro}</p><b>View placement guide</b></a>)}</div></section><CTA/></main></SiteShell>}
 function FacilityPage({slug}:{slug:string}){const f=facilityBySlug.get(slug)!;const faq:Array<[string,string]>=[["Where should "+f.name.toLowerCase()+" place a shoe shine machine?","Common options include "+f.placement.join(", ").toLowerCase()+". The final position should provide power, visibility and safe space around the user."],["Which machine is best for "+f.name.toLowerCase()+"?","That depends on available floor area, expected traffic, interior finish and the desired user experience. Share photos or plans with the inquiry."],["What ongoing care is required?","Assign facility staff to inspect the machine, clean the surrounding area, monitor polish and identify brush or part wear. Follow the applicable manufacturer instructions."]];return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["FACILITIES","/facilities"],[f.name.toUpperCase()]]}/><InnerHero eyebrow={f.eyebrow} title={"Shoe shine machines for "+f.name.toLowerCase()+"."} intro={f.intro} image={f.image}><div className="hero-actions"><a className="button gold" href="/order-electric-shoe-shine-machines">Discuss your facility</a></div></InnerHero><section className="section detail-grid"><div><p className="eyebrow dark">PLACEMENT CONTEXT</p><h2>Where to place a shoe shine machine</h2><p>{f.context}</p></div><aside><h2>PLACEMENT IDEAS</h2>{f.placement.map(x=><span key={x}>{x}</span>)}</aside></section><section className="metal-band"><div><p className="eyebrow">PLAN THE COMPLETE SETUP</p><h2>Machine, sign, polish and ownership routine.</h2></div><ol><li><b>01</b><span>Confirm the model and finish.</span></li><li><b>02</b><span>Reserve power and safe floor space.</span></li><li><b>03</b><span>Add visible usage signage.</span></li><li><b>04</b><span>Assign refill and inspection responsibility.</span></li></ol></section><FAQ eyebrow="FACILITY QUESTIONS" title={"Planning shoe care for "+f.name.toLowerCase()+"."} items={faq}/><CTA/><JsonLd data={{"@context":"https://schema.org","@type":"Service",name:"Automatic shoe shine machines for "+f.name.toLowerCase(),description:f.intro,provider:{"@type":"Organization",name:"ShoeShiner",telephone:"+18886632244"},areaServed:"Canada"}}/></main></SiteShell>}
@@ -223,7 +256,24 @@ function GuidePage({slug}:{slug:string}) {
 }
 
 function ClientsPage(){const logos=[["oxford-45ff744338.png","Oxford Properties"],["brookfield-4289eff41b.png","Brookfield"],["colliers-02a0547f9f.png","Colliers"],["quadreal-2c04cdb156.png","QuadReal"],["jw-marriott-6d98b00433.png","JW Marriott"],["yorkdale-3b7c0bef36.png","Yorkdale"],["riocan-3980d6609f.png","RioCan"],["granite-club-0104a419bf.png","Granite Club"],["calgary-stampede-67f2a4fdf5.png","Calgary Stampede"],["hockey-canada-2b7ecc9856.png","Hockey Canada"],["thewell-096481fb43.png","The Well"],["chick-fil-a-952074c328.png","Chick-fil-A"]];return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["FEATURED CLIENTS"]]}/><InnerHero eyebrow="COMMERCIAL FACILITIES" title="Organizations featured by ShoeShiner." intro="Explore the property groups, hotels, clubs and other organizations featured by ShoeShiner." image="/legacy-assets/shoeshiner-clients-55759f0501.jpg"/><section className="section"><div className="logo-grid">{logos.map(([logo,name])=><div key={logo}><img loading="lazy" src={"/legacy-assets/"+logo} alt={name+" logo"}/></div>)}</div></section><CTA title="Add a practical amenity to your facility."/></main></SiteShell>}
-function AboutPage(){return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["ABOUT"]]}/><InnerHero eyebrow="ABOUT AUTOMATIC SHOE CARE" title="About ShoeShiner" intro="ShoeShiner helps commercial facilities select automatic shoe polishing machines and keep them supported with polish, signage and parts." image="/legacy-assets/shoeshiner-about-o-f144a4e7be.jpg"/><section className="section story-grid"><div><p className="eyebrow dark">HOW THE MACHINE WORKS</p><h2>Brush. Apply. Buff.</h2></div><div><p>An automatic shoe polishing machine uses motorized brushes to remove surface debris, apply compatible polish and buff leather footwear. Configurations vary by model.</p><p>Commercial selection involves more than the machine itself. Footprint, finish, user traffic, placement, refill access, signage and maintenance all shape the ownership experience.</p><p>ShoeShiner is a brand of Facility Unlimited Corp.</p></div></section><CTA/></main></SiteShell>}
+function AboutPage() {
+  return <SiteShell><main id="main-content" tabIndex={-1}>
+    <Breadcrumbs items={[["HOME","/"],["ABOUT"]]}/>
+    <InnerHero eyebrow="ABOUT AUTOMATIC SHOE CARE" title="About ShoeShiner" intro="ShoeShiner helps commercial facilities select automatic shoe polishing machines and keep them supported with polish, signage and parts." image="/legacy-assets/shoeshiner-about-o-f144a4e7be.jpg"/>
+    <section className={mediaStyles.howItWorks} aria-labelledby="how-it-works">
+      <div className={mediaStyles.copy}>
+        <p className={styles.kicker}>How the machine works</p>
+        <h2 id="how-it-works">Brush. Apply. Buff.</h2>
+        <p>An automatic shoe polishing machine uses motorized brushes to remove surface debris, apply compatible polish and buff leather footwear. Configurations vary by model.</p>
+        <p>Commercial selection involves more than the machine itself. Footprint, finish, user traffic, placement, refill access, signage and maintenance all shape the ownership experience.</p>
+        <p>ShoeShiner is a brand of Facility Unlimited Corp.</p>
+      </div>
+      <img src="/resources/how-it-works.webp" width={934} height={404} loading="lazy" alt="Three illustrations show a shoe before polishing, under the machine’s brushes and polished." />
+    </section>
+    <FactoryFilm model="Cosmo" />
+    <CTA/>
+  </main></SiteShell>
+}
 function OrderPage({interest}:{interest?:string|string[]}) {
   const selection=typeof interest==="string" ? interestOptions.get(interest) : undefined;
   return <SiteShell><main id="main-content" tabIndex={-1}>

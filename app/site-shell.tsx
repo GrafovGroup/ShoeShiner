@@ -8,8 +8,7 @@ const pricing = "/order-electric-shoe-shine-machines";
 function Logo() {
   return (
     <a className={styles.brand} href="/" aria-label="ShoeShiner home">
-      <img src="/legacy-assets/shoeshiner-1-297d9a2fb3.png" width="36" height="36" alt="" />
-      <span>Shoe<span className={styles.brandAccent}>Shiner</span></span>
+      <img src="/brand/shoeshiner-badge.webp" width={648} height={143} alt="" />
     </a>
   );
 }
