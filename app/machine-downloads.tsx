@@ -10,6 +10,9 @@ export function MachineDownloads({ machine }: { machine: Machine }) {
   return (
     <section className={styles.section} id="downloads" tabIndex={-1} aria-labelledby="downloads-title">
       <h2 id="downloads-title">Spec sheet &amp; manuals</h2>
+      <a className={styles.libraryLink} href={"/downloads?model=" + encodeURIComponent(slug)}>
+        View all downloads for this model
+      </a>
       <div className={styles.cards}>
         <article>
           <h3>{name} specification sheet</h3>

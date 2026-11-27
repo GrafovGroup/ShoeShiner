@@ -5,7 +5,7 @@
   scroll-margin-top: 1rem;
 }
 .section h2 {
-  margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
+  margin: 0;
   font: 400 clamp(2.1rem, 3.8vw, 3.8rem)/1.06 Georgia, serif;
   letter-spacing: -.045em;
 }
@@ -33,7 +33,14 @@
   font-weight: 600;
 }
 .download:hover { background: #424e3e; }
-.pageLink, .archive summary { text-decoration: underline; text-underline-offset: .2em; }
+.libraryLink, .pageLink, .archive summary { text-decoration: underline; text-underline-offset: .2em; }
+.libraryLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: .25rem 0 clamp(.8rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+}
 .archive { width: 100%; border-top: 1px solid #d9ddd5; margin-top: 1.15rem; }
 .archive summary { width: fit-content; cursor: pointer; padding-top: .85rem; }
 .archive p { margin: .45rem 0; }
