@@ -41,7 +41,7 @@ const questions = [
 
 export default function Home() {
   return (
-    <SiteShell homeHeader>
+    <SiteShell>
       <main id="main-content" tabIndex={-1} className={styles.home}>
         <section className={styles.hero} aria-labelledby="home-title">
           <figure className={styles.heroInstallation}>
