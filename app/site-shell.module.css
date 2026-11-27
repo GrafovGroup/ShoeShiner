@@ -1,13 +1,11 @@
 .header, .footer {
-  --edge: clamp(1.25rem, 5vw, 5rem);
   --gold: #dfb76d;
   background: #191b18;
   color: #fafaf6;
 }
 .header { position: relative; z-index: 5; }
 .headerInner, .footerGrid, .footerBase {
-  width: min(calc(100% - 2 * var(--edge)), 78rem);
-  margin-inline: auto;
+  margin-inline: var(--site-gutter);
 }
 .headerInner { display: flex; min-height: 4.65rem; align-items: center; gap: clamp(1.2rem, 3.2vw, 3.2rem); }
 .brand { display: inline-flex; flex: none; align-items: center; gap: .58rem; font-size: 1.48rem; font-weight: 700; letter-spacing: -.045em; line-height: 1; }
@@ -19,7 +17,7 @@
 .quote { justify-content: center; padding: .6rem 1.15rem; border-radius: 3px; background: var(--gold); color: #191b18; }
 .quote:hover { background: #f0ca82; }
 .mobileMenu { display: none; }
-.skipLink { position: absolute; z-index: 3; top: .7rem; left: var(--edge); transform: translateY(-180%); padding: .6rem 1rem; background: #fff; color: #111; border-radius: 3px; font-weight: 700; }
+.skipLink { position: absolute; z-index: 3; top: .7rem; left: var(--site-gutter); transform: translateY(-180%); padding: .6rem 1rem; background: #fff; color: #111; border-radius: 3px; font-weight: 700; }
 .skipLink:focus { transform: none; }
 .footer { padding-block: 3.8rem 1.8rem; }
 .footerGrid { display: grid; grid-template-columns: 1.55fr 1fr 1fr .95fr; gap: 2rem; }
@@ -41,7 +39,7 @@
   .mobileMenu:has(:popover-open) button span:first-child { transform: translateY(6px) rotate(45deg); }
   .mobileMenu:has(:popover-open) button span:nth-child(2) { opacity: 0; }
   .mobileMenu:has(:popover-open) button span:last-child { transform: translateY(-6px) rotate(-45deg); }
-  .mobileMenu nav { position: absolute; margin: 0; inset: 4.2rem var(--edge) auto auto; color: #fafaf6; width: min(21rem, calc(100% - 2 * var(--edge))); padding: .55rem 1.2rem; background: #191b18; box-shadow: 0 8px 14px #0003; border: 1px solid #494b43; }
+  .mobileMenu nav { position: absolute; margin: 0; inset: 4.2rem var(--site-gutter) auto auto; color: #fafaf6; width: min(21rem, calc(100% - 2 * var(--site-gutter))); padding: .55rem 1.2rem; background: #191b18; box-shadow: 0 8px 14px #0003; border: 1px solid #494b43; }
   .mobileMenu nav a { display: block; padding: .72rem .2rem; border-bottom: 1px solid #484a43; }
   .mobileMenu nav .call { border-bottom: 0; color: var(--gold); }
   .footerGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -57,6 +55,5 @@
   .footerBase { flex-direction: column; }
 }
 @media (max-width: 24rem) {
-  .header { --edge: .75rem; }
   .header .brand img { display: none; }
 }

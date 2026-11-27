@@ -6,6 +6,7 @@ export type Machine = {
   intro: string;
   image: string;
   ideal: string[];
+  installation?: {width: number; height: number; alt: string; caption: string};
   specs: {
     dimensions: string;
     dimensionNote?: string;
@@ -27,6 +28,11 @@ export const machines: Machine[] = [
     format: "Premium freestanding",
     intro: "A tall architectural machine with a compact curved footprint for visible lobby placement.",
     image: "/legacy-assets/ellipse-plus-675da6e91f.png",
+    installation: {
+      width: 1440, height: 810,
+      alt: "Brushed-steel Ellipse Plus beside a mirror in a tiled alcove",
+      caption: "Ellipse Plus installed at Bayview Village.",
+    },
     ideal: ["Office and hotel lobbies", "Design-led reception areas", "High-visibility amenity zones"],
     specs: {
       dimensions: "Ø 44 × 127 cm",
@@ -58,6 +64,11 @@ export const machines: Machine[] = [
     format: "Enclosed freestanding",
     intro: "A premium enclosed design that makes the machine an intentional part of the interior.",
     image: "/legacy-assets/elegance-couleur-plu-4e237c89a2.png",
+    installation: {
+      width: 1440, height: 1920,
+      alt: "Graphite Elégance Couleur Plus with a horizontal handle and brushes below its front panel",
+      caption: "Elégance Couleur Plus at the Granite Club.",
+    },
     ideal: ["Hotels", "Clubs", "Signature office buildings"],
     specs: {
       dimensions: "50 × 30 × 86 cm",
@@ -118,6 +129,11 @@ export const machines: Machine[] = [
     format: "Compact freestanding",
     intro: "A practical stainless-steel format with a tall handle and compact floor footprint.",
     image: "/legacy-assets/polifix-2-255bee4930.png",
+    installation: {
+      width: 1440, height: 1080,
+      alt: "Chrome Polifix 2 with three brushes and an upright handle against a white marble wall",
+      caption: "Polifix 2 in a lobby at 333 Bay Street.",
+    },
     ideal: ["Office buildings", "Concierge areas", "Space-conscious lobbies"],
     specs: {
       dimensions: "56 × 31 × 94 cm",
@@ -165,6 +181,11 @@ export const machines: Machine[] = [
     format: "Enclosed wall-form",
     intro: "An elegant enclosed machine that gives a facility a strong, finished visual presence.",
     image: "/legacy-assets/elegance-couleur-379a322297.png",
+    installation: {
+      width: 1440, height: 1080,
+      alt: "Three exposed brushes and a polish dispenser on a low-profile Elégance Couleur",
+      caption: "Elégance Couleur at the Granite Club.",
+    },
     ideal: ["Premium hospitality", "Private clubs", "Reception areas"],
     specs: {
       dimensions: "50 × 30 × 36 cm",

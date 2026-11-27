@@ -1,6 +1,5 @@
 .hero,
 .inquiry {
-  --side: max(1.5rem, calc((100vw - 76rem) / 2));
   color: #1b201f;
 }
 
@@ -13,7 +12,7 @@
 
 .heroCopy {
   align-self: center;
-  padding: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 5vw, 4rem) clamp(2.5rem, 5vw, 5rem) var(--side);
+  padding: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 5vw, 4rem) clamp(2.5rem, 5vw, 5rem) var(--site-gutter);
 }
 
 .kicker {
@@ -85,17 +84,8 @@
 
 .comparison,
 .specs {
-  margin: auto;
-  padding: clamp(3rem, 6vw, 5.5rem) 1.5rem;
+  padding: clamp(3rem, 6vw, 5.5rem) var(--site-gutter);
   scroll-margin-top: 1.25rem;
-}
-
-.comparison {
-  padding-inline: clamp(1rem, 4vw, 6rem);
-}
-
-.specs {
-  max-width: 79rem;
 }
 
 .sectionIntro {
@@ -275,11 +265,60 @@
   }
 }
 
+.withPhoto {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.installation {
+  margin: 0;
+}
+
+.installation img {
+  width: 100%;
+  height: auto;
+}
+
+.installation img.portraitPhoto {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 48% 58%;
+}
+
+.installation figcaption {
+  margin-top: .6rem;
+  color: #48504c;
+  font-size: .95rem;
+}
+
+.specReferences {
+  margin: 1rem 0 0;
+}
+
+.specs dd small {
+  display: block;
+  margin-top: .35rem;
+  font-size: .9rem;
+  font-weight: 400;
+}
+
 .specs dl {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.4fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 1.75rem 0 0;
   border-bottom: 1px solid #b5beb7;
+}
+
+.withPhoto dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 60rem) {
+  .withPhoto {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .specs dl div {
@@ -323,7 +362,7 @@
   grid-template-columns: minmax(0, .7fr) minmax(0, 1.15fr);
   align-items: start;
   gap: clamp(2rem, 6vw, 6rem);
-  padding: clamp(2rem, 5vw, 4.75rem) var(--side) clamp(3rem, 6vw, 5rem);
+  padding: clamp(2rem, 5vw, 4.75rem) var(--site-gutter) clamp(3rem, 6vw, 5rem);
   background: #f3f0e9;
 }
 
@@ -460,12 +499,11 @@
 @media (max-width: 760px) {
   .hero,
   .inquiry {
-    --side: clamp(1rem,4vw,1.5rem);
     grid-template-columns: 1fr;
   }
 
   .heroCopy {
-    padding: 2.1rem var(--side);
+    padding: 2.1rem var(--site-gutter);
   }
 
   .heroImage {
@@ -477,11 +515,6 @@
   .specs dl {
     grid-template-columns: 1fr;
     gap: .7rem;
-  }
-
-  .comparison,
-  .specs {
-    padding-inline: clamp(1rem,4vw,1.5rem);
   }
 
   .inquiry {

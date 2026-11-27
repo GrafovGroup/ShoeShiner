@@ -57,9 +57,11 @@ export default function Home() {
           </div>
           <img
             className={styles.heroPhoto}
-            src="/legacy-assets/shoeshiner-about-o-c82c1eabc2.jpg"
-            alt="A visitor polishing a leather boot with the rotating brush of a lobby shoe shine machine"
-            width={1680} height={900} fetchPriority="high"
+            src="/installations/polifix-2-1440.webp"
+            srcSet="/installations/polifix-2-640.webp 640w, /installations/polifix-2-1440.webp 1440w"
+            sizes="(max-width: 40rem) 100vw, 53vw"
+            alt="Chrome Polifix 2 shoe shine machine installed against a marble wall at 333 Bay Street"
+            width={1440} height={1080} fetchPriority="high"
           />
         </section>
 

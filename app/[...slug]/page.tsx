@@ -75,7 +75,7 @@ function pricingHref(interest?:string) {
 function CTA({title="Request pricing for your facility",interest}:{title?:string;interest?:string}) {
   return <section className="cta"><h2>{title}</h2><a className="button gold" href={pricingHref(interest)}>Request pricing</a></section>
 }
-function FAQ({eyebrow,title,items}:{eyebrow:string;title:string;items:Array<[string,string]>}){return <section className="section faq"><p className="eyebrow dark">{eyebrow}</p><h2>{title}</h2><div>{items.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>}
+function FAQ({eyebrow,title,items}:{eyebrow:string;title:string;items:Array<[string,string]>}){return <section className="section faq"><header><p className="eyebrow dark">{eyebrow}</p><h2>{title}</h2></header><div>{items.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>}
 
 function ComparisonCell({label, children}: {label: string; children: React.ReactNode}) {
   return <td role="cell">
@@ -135,6 +135,34 @@ function MachinesPage() {
   </main></SiteShell>
 }
 
+function MachineDetails({machine}: {machine: (typeof machines)[number]}) {
+  const {slug, name, format, colours, ideal, specs, installation} = machine;
+  return <section className={[styles.specs, installation && styles.withPhoto].filter(Boolean).join(" ")} aria-labelledby="model-details">
+    <div>
+      <h2 id="model-details">Model details</h2>
+      <dl>
+        <div><dt>Dimensions {specs.dimensions.startsWith("Ø") ? "(diameter × height)" : "(W × D × H)"}</dt><dd>{specs.dimensions}
+          {specs.dimensionNote && <small><a className={styles.noteLink} href={operatingManual+"#page=27"}>{specs.dimensionNote}</a></small>}
+        </dd></div>
+        <div><dt>Motor and power supply</dt><dd>{specs.motorWatts} W<small>230 V or optional 110 V. Confirm the supplied voltage and plug for Canada.</small>
+          {specs.motorNote && <small><a className={styles.noteLink} href={operatingManual+"#page=27"}>{specs.motorNote}</a></small>}
+        </dd></div>
+        <div><dt>Brush configuration</dt><dd>{specs.brushes}</dd></div>
+        <div><dt>Format</dt><dd>{format}</dd></div>
+        <div><dt>Finish range</dt><dd>{colours}</dd></div>
+        <div><dt>Typical locations</dt><dd>{ideal.join(", ")}</dd></div>
+      </dl>
+      <p className={styles.specReferences}><a className={styles.inlineLink} href={specs.sourceUrl}>HEUTE specifications for {name}</a></p>
+    </div>
+    {installation && <figure className={styles.installation}>
+      <img className={installation.height > installation.width ? styles.portraitPhoto : undefined}
+        src={`/installations/${slug}-1440.webp`} srcSet={`/installations/${slug}-640.webp 640w, /installations/${slug}-1440.webp 1440w`}
+        sizes="(max-width: 60rem) 92vw, 42vw" width={installation.width} height={installation.height} loading="lazy" alt={installation.alt}/>
+      <figcaption>{installation.caption}</figcaption>
+    </figure>}
+  </section>
+}
+
 function MachinePage({slug}:{slug:string}) {
   const m=machineBySlug.get(slug)!;
   const faq:Array<[string,string]>=[
@@ -147,10 +175,7 @@ function MachinePage({slug}:{slug:string}) {
     <InnerHero eyebrow={m.format} title={m.name} intro={m.intro} image={m.image}>
       <div className="hero-actions"><a className="button gold" href={pricingHref(m.slug)}>Request {m.name} pricing</a><a className={styles.inlineLink} href="/automatic-shoe-polishing-machines#compare-models">Compare models</a></div>
     </InnerHero>
-    <section className={styles.specs} aria-labelledby="model-details">
-      <h2 id="model-details">Model details</h2>
-      <dl><div><dt>Format</dt><dd>{m.format}</dd></div><div><dt>Finish range</dt><dd>{m.colours}</dd></div><div><dt>Typical locations</dt><dd>{m.ideal.join(", ")}</dd></div></dl>
-    </section>
+    <MachineDetails machine={m}/>
     <FAQ eyebrow="Buying guide" title={m.name+" questions"} items={faq}/>
     <CTA title={"Get a quote for the "+m.name} interest={m.slug}/>
     <JsonLd data={{"@context":"https://schema.org","@type":"Product",name:m.name,description:m.intro,image:base+m.image,brand:{"@type":"Brand",name:"ShoeShiner"},url:base+"/machines/"+m.slug}}/>
