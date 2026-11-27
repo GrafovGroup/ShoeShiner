@@ -15,7 +15,7 @@
   letter-spacing: -.054em;
 }
 .intro p { margin: .85rem 0 0; max-width: 52ch; color: #e0e2d8; font-size: clamp(1rem, 1.4vw, 1.15rem); }
-.compare, .clear, .file, .service { font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }
+.compare, .clear, .file, .service, .detailsLink { font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }
 .compare { color: #f0d291; }
 .collection { padding: clamp(1.45rem, 3vw, 3rem) var(--site-gutter) clamp(3.5rem, 7vw, 7rem); }
 .filters {
@@ -47,9 +47,11 @@
 }
 .filters button { background: #e8c780; border-color: #e8c780; color: #24251e; padding-inline: 1.35rem; font-weight: 650; cursor: pointer; }
 .filters button:hover { background: #f0d498; }
-.clear, .file, .service { color: #384a36; }
+.clear, .file, .service, .detailsLink { color: #384a36; }
 .clear, .file { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.count { margin: 1rem 0 clamp(1.25rem, 2.6vw, 2.3rem); color: #4e584a; font-size: .96rem; }
+.summary { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin: 1rem 0 clamp(1.25rem, 2.6vw, 2.3rem); }
+.count { margin: 0; color: #4e584a; font-size: .96rem; }
+.detailsLink { display: inline-flex; align-items: center; width: fit-content; min-height: 1.75rem; font-size: .94rem; }
 .split { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 4.6vw, 5rem); }
 .sheets h2, .manuals h2 {
   margin: 0 0 1rem;
@@ -57,8 +59,19 @@
   letter-spacing: -.035em;
 }
 .sheetList { margin: 0; padding: 0; list-style: none; }
-.sheetList li { display: grid; grid-template-columns: 3.5rem minmax(0,1fr) auto; gap: .4rem 1rem; align-items: center; padding: .65rem 0; border-top: 1px solid #cdd2c8; }
-.sheetList img { width: 3.5rem; height: 3.5rem; object-fit: contain; background: white; }
+.sheetList li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0,1fr) auto;
+  grid-template-areas: "photo info pdf" "photo details pdf";
+  gap: .1rem 1rem;
+  align-items: center;
+  padding: .65rem 0;
+  border-top: 1px solid #cdd2c8;
+}
+.sheetList img { grid-area: photo; width: 3.5rem; height: 3.5rem; object-fit: contain; background: white; }
+.sheetList li > div { grid-area: info; }
+.sheetList .detailsLink { grid-area: details; }
+.sheetList .file { grid-area: pdf; justify-self: end; }
 .sheetList h3, .editions h3 { margin: 0; font-size: clamp(1.05rem, 1.4vw, 1.23rem); font-weight: 650; letter-spacing: -.016em; line-height: 1.25; }
 .meta { margin: .18rem 0 0; color: #586052; font-size: .91rem; }
 .file { width: fit-content; }
@@ -84,8 +97,9 @@
   .intro { gap: .75rem; }
   .filters { gap: .8rem 1rem; }
   .filters label { flex: 1 1 100%; min-width: 0; }
-  .sheetList li { grid-template-columns: 2.65rem minmax(0,1fr) auto; column-gap: .6rem; }
+  .sheetList li { grid-template-columns: 2.65rem minmax(0,1fr) auto; grid-template-areas: "photo info info" "details details pdf"; gap: .25rem .6rem; }
   .sheetList img { width: 2.65rem; height: 3rem; }
   .sheetList .file { font-size: .94rem; }
+  .detailsLink { min-height: 2.75rem; }
 }
 @media (forced-colors: active) { .filters select { appearance: auto; } }
