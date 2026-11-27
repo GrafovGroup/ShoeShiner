@@ -1,0 +1,224 @@
+import type {Metadata} from "next";
+import { JsonLd, pageMetadata, pageSummaries, siteOrigin as base } from "../seo";
+import {notFound,permanentRedirect} from "next/navigation";
+import {cities,cityBySlug,facilities,facilityBySlug,guideBySlug,guides,machineBySlug,machines} from "../content";
+import {SiteShell} from "../site-shell";
+import styles from "../interior.module.css";
+import {email,phoneDisplay,phoneHref} from "../site-data";
+
+type Props={params:Promise<{slug:string[]}>;searchParams?:Promise<Record<string,string|string[]|undefined>>};
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const path = "/" + slug.join("/");
+  if (slug.length === 1 && Object.hasOwn(pageSummaries, slug[0])) {
+    return pageMetadata(path, ...pageSummaries[slug[0]]);
+  }
+
+  if (slug.length === 2) {
+    const [section, key] = slug;
+    if (section === "machines") {
+      const machine = machineBySlug.get(key);
+      if (machine) return pageMetadata(path, `${machine.name} Automatic Shoe Shine Machine`, machine.intro, machine.image);
+    }
+    if (section === "facilities") {
+      const facility = facilityBySlug.get(key);
+      if (facility) return pageMetadata(path, `Shoe Shine Machines for ${facility.name}`, facility.intro, facility.image);
+    }
+    if (section === "locations") {
+      const city = cityBySlug.get(key);
+      if (city) return pageMetadata(path, `Shoe Shine Machines in ${city.name}, ${city.province}`, `Explore automatic shoe shine machines, polish and parts for facilities in ${city.name} and ${city.region}. Review placement options and request pricing.`, city.image);
+    }
+    if (section === "guides") {
+      const guide = guideBySlug.get(key);
+      if (guide) return pageMetadata(path, guide.title, guide.intro, guide.image, "article");
+    }
+  }
+  return {};
+}
+
+function Breadcrumbs({ items }: { items: Array<[string, string?]> }) {
+  const itemListElement = items.map(([name, href], index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name,
+    ...(href && { item: new URL(href, base).href }),
+  }));
+
+  return <>
+    <nav className="breadcrumbs" aria-label="Breadcrumb">
+      {items.map(([label, href], index) =>
+        <span key={label}>
+          {index > 0 && <i aria-hidden="true">/</i>}
+          {href ? <a href={href}>{label}</a> : <span aria-current="page">{label}</span>}
+        </span>
+      )}
+    </nav>
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement }} />
+  </>;
+}
+
+function InnerHero({eyebrow,title,intro,image,children}:{eyebrow:string;title:string;intro:string;image:string;children?:React.ReactNode}) {
+  return <section className={styles.hero}>
+    <div className={styles.heroCopy}><p className={styles.kicker}>{eyebrow}</p><h1>{title}</h1><p>{intro}</p>{children}</div>
+    <div className={styles.heroImage}><img src={image} alt=""/></div>
+  </section>
+}
+const orderPath = "/order-electric-shoe-shine-machines";
+const supplyInterests = {polish:"Polishing cream", signs:"Signage", parts:"Replacement parts", warranty:"Warranty support"};
+const interestOptions = new Map([
+  ...machines.map(({slug,name}) => [slug,name] as const),
+  ...Object.entries(supplyInterests),
+]);
+function pricingHref(interest?:string) {
+  return interest ? orderPath + "?interest=" + encodeURIComponent(interest) : orderPath;
+}
+function CTA({title="Request pricing for your facility",interest}:{title?:string;interest?:string}) {
+  return <section className="cta"><h2>{title}</h2><a className="button gold" href={pricingHref(interest)}>Request pricing</a></section>
+}
+function FAQ({eyebrow,title,items}:{eyebrow:string;title:string;items:Array<[string,string]>}){return <section className="section faq"><p className="eyebrow dark">{eyebrow}</p><h2>{title}</h2><div>{items.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>}
+
+function MachinesPage() {
+  return <SiteShell><main id="main-content" tabIndex={-1}>
+    <Breadcrumbs items={[["HOME","/"],["MACHINES"]]}/>
+    <InnerHero eyebrow="Machine catalogue" title="Commercial shoe shine machines" intro="Compare compact floor units, freestanding machines and enclosed models for offices, hotels and other commercial facilities." image="/legacy-assets/shoeshiner-electri-ff59089cf5.jpg">
+      <div className="hero-actions"><a className="button gold" href="#compare-models">Compare models</a><a className={styles.inlineLink} href={orderPath}>Request pricing</a></div>
+    </InnerHero>
+    <section className={styles.comparison} id="compare-models" aria-labelledby="comparison-heading">
+      <div className={styles.sectionIntro}><h2 id="comparison-heading">Compare {machines.length} models</h2><p>Start with the available floor space and where people will use the machine. Select a model for placement guidance and pricing.</p></div>
+      <table className={styles.modelTable}>
+        <thead><tr><th scope="col">Model</th><th scope="col">Format and finish</th><th scope="col">Typical locations</th></tr></thead>
+        <tbody>{machines.map(m => <tr key={m.slug}>
+          <th scope="row"><a href={"/machines/"+m.slug}><img src={m.image} alt="" loading="lazy" width={64} height={72}/><span>{m.name}</span></a></th>
+          <td>{m.format}<small>{m.colours}</small></td>
+          <td>{m.ideal.slice(0,2).join(" · ")}</td>
+        </tr>)}</tbody>
+      </table>
+      <a className={styles.inlineLink} href="/guides/how-to-choose-a-shoe-shine-machine">Read the machine buying guide</a>
+    </section>
+    <CTA title="Need help choosing a model?"/>
+    <JsonLd data={{"@context":"https://schema.org","@type":"CollectionPage",name:"Automatic shoe shine machines",url:base+"/automatic-shoe-polishing-machines",mainEntity:{"@type":"ItemList",itemListElement:machines.map((m,i)=>({"@type":"ListItem",position:i+1,name:m.name,url:base+"/machines/"+m.slug}))}}}/>
+  </main></SiteShell>
+}
+
+function MachinePage({slug}:{slug:string}) {
+  const m=machineBySlug.get(slug)!;
+  const faq:Array<[string,string]>=[
+    ["Where can the "+m.name+" be placed?",m.ideal.join(", ")+" are typical locations. Check nearby power, usable floor space and clearance for people passing through."],
+    ["What should I confirm before ordering?","Ask for current dimensions, available finishes, polish configuration and delivery timing for your facility."],
+    ["Can I order polish and replacement parts?","Yes. ShoeShiner accepts inquiries for compatible polish and replacement parts. Include the machine model when requesting supplies."],
+  ];
+  return <SiteShell><main id="main-content" tabIndex={-1}>
+    <Breadcrumbs items={[["HOME","/"],["MACHINES","/automatic-shoe-polishing-machines"],[m.name]]}/>
+    <InnerHero eyebrow={m.format} title={m.name} intro={m.intro} image={m.image}>
+      <div className="hero-actions"><a className="button gold" href={pricingHref(m.slug)}>Request {m.name} pricing</a><a className={styles.inlineLink} href="/automatic-shoe-polishing-machines#compare-models">Compare models</a></div>
+    </InnerHero>
+    <section className={styles.specs} aria-labelledby="model-details">
+      <h2 id="model-details">Model details</h2>
+      <dl><div><dt>Format</dt><dd>{m.format}</dd></div><div><dt>Finish range</dt><dd>{m.colours}</dd></div><div><dt>Typical locations</dt><dd>{m.ideal.join(", ")}</dd></div></dl>
+    </section>
+    <FAQ eyebrow="Buying guide" title={m.name+" questions"} items={faq}/>
+    <CTA title={"Get a quote for the "+m.name} interest={m.slug}/>
+    <JsonLd data={{"@context":"https://schema.org","@type":"Product",name:m.name,description:m.intro,image:base+m.image,brand:{"@type":"Brand",name:"ShoeShiner"},url:base+"/machines/"+m.slug}}/>
+    <JsonLd data={{"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}}/>
+  </main></SiteShell>
+}
+
+const supplyCards=[
+  {slug:"shoe-polish-and-shine-cream-refill",name:"Polishing cream",copy:"Neutral and black cream options for compatible automatic shoe shine machines.",image:"/legacy-assets/shoeshiner-polish-97a47dc373.png"},
+  {slug:"shoe-polishing-signs",name:"Facility signage",copy:"Black, white and grey signs that make the amenity easier to find and use.",image:"/legacy-assets/black-signage-06c2851b7c.png"},
+  {slug:"replacement-parts-for-shoe-shine-machines",name:"Replacement parts",copy:"Request compatible brushes, pumps and other parts for your machine.",image:"/legacy-assets/shoe-shine-machines-f24f640aa3.png"},
+  {slug:"shoe-shine-machines-warranty",name:"Warranty support",copy:"Review the stated machine warranty, parts availability and ownership requirements.",image:"/legacy-assets/shoeshiner-warrant-db5ea0aa37.jpg"},
+];
+function SuppliesPage(){return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["SUPPLIES & PARTS"]]}/><InnerHero eyebrow="KEEP THE AMENITY READY" title="Shoe polish, signs and replacement parts" intro="Find compatible polish, replacement components, facility signage and warranty information for your machine." image="/legacy-assets/shoeshiner-polish-97a47dc373.png"/><section className="section"><div className="supply-grid">{supplyCards.map(x=><a href={"/"+x.slug} key={x.slug}><div><img loading="lazy" src={x.image} alt={x.name}/></div><h2>{x.name}</h2><p>{x.copy}</p><b>View details</b></a>)}</div></section><CTA/></main></SiteShell>}
+function SupplyPage({type}:{type:"polish"|"signs"|"parts"|"warranty"}){const data={polish:{eyebrow:"POLISHING CREAM",title:"Shoe polish refills",intro:"Neutral and black polishing cream options for compatible automatic shoe shine machines.",image:"/legacy-assets/shoeshiner-polish-f93a282233.png",heading:"Which polish should I order?",copy:"Shoe cream helps restore appearance, condition leather and create a polished finish. Confirm compatibility, colour and refill requirements before ordering.",items:["Neutral cream option","Black cream option","Commercial refill planning"]},signs:{eyebrow:"FACILITY WAYFINDING",title:"Shoe shine machine signs",intro:"Black, white and grey signage options for automatic shoe shine machine locations.",image:"/legacy-assets/shoeshiner-signs-d427053362.jpg",heading:"Where should the sign go?",copy:"A machine can be missed when it blends into the lobby. Use a sign that fits the interior and position it where guests can understand the amenity before reaching it.",items:["Black sign option","White sign option","Grey sign option"]},parts:{eyebrow:"OWNERSHIP SUPPORT",title:"Replacement parts for shoe shine machines",intro:"Request brushes, pumps and other compatible parts for commercial automatic shoe shine machines.",image:"/legacy-assets/shoeshiner-replace-c933a2e04f.jpg",heading:"How do I request a part?",copy:"For a parts inquiry, identify the machine model and describe the visible wear, damage or operating issue. Photos can help narrow the requirement before the correct part is confirmed.",items:["Brush inquiries","Pump and dispensing components","Model-specific replacement parts"]},warranty:{eyebrow:"PRODUCT SUPPORT",title:"Machine warranty and parts availability",intro:"ShoeShiner states a three-year machine warranty and twenty-year spare-part availability.",image:"/legacy-assets/shoeshiner-warrant-db5ea0aa37.jpg",heading:"Protect the machine with correct use and maintenance.",copy:"Improper installation, misuse and insufficient maintenance can affect warranty coverage. Review the manufacturer’s terms and model-specific instructions for the applicable machine.",items:["3-year machine warranty","20-year spare-part availability","Model-specific terms apply"]}}[type];return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["SUPPLIES","/supplies"],[data.eyebrow]]}/><InnerHero eyebrow={data.eyebrow} title={data.title} intro={data.intro} image={data.image}><div className="hero-actions"><a className="button gold" href={pricingHref(type)}>Ask about {supplyInterests[type].toLowerCase()}</a></div></InnerHero><section className="section detail-grid"><div><p className="eyebrow dark">WHAT TO CONFIRM</p><h2>{data.heading}</h2><p>{data.copy}</p></div><aside><h2>INCLUDE IN YOUR REQUEST</h2>{data.items.map(x=><span key={x}>{x}</span>)}</aside></section><CTA title={"Ask about "+supplyInterests[type].toLowerCase()} interest={type}/></main></SiteShell>}
+
+function FacilitiesPage(){return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["FACILITIES"]]}/><InnerHero eyebrow="COMMERCIAL APPLICATIONS" title="Shoe shine machines by facility type" intro="The best model and placement depend on traffic, dwell time, interior finish and who will maintain the amenity." image="/legacy-assets/shoeshiner-about-o-c82c1eabc2.jpg"/><section className="section"><div className="facility-grid wide">{facilities.map(f=><a href={"/facilities/"+f.slug} key={f.slug}><div><img loading="lazy" src={f.image} alt=""/></div><span>{f.eyebrow}</span><h2>{f.name}</h2><p>{f.intro}</p><b>View placement guide</b></a>)}</div></section><CTA/></main></SiteShell>}
+function FacilityPage({slug}:{slug:string}){const f=facilityBySlug.get(slug)!;const faq:Array<[string,string]>=[["Where should "+f.name.toLowerCase()+" place a shoe shine machine?","Common options include "+f.placement.join(", ").toLowerCase()+". The final position should provide power, visibility and safe space around the user."],["Which machine is best for "+f.name.toLowerCase()+"?","That depends on available floor area, expected traffic, interior finish and the desired user experience. Share photos or plans with the inquiry."],["What ongoing care is required?","Assign facility staff to inspect the machine, clean the surrounding area, monitor polish and identify brush or part wear. Follow the applicable manufacturer instructions."]];return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["FACILITIES","/facilities"],[f.name.toUpperCase()]]}/><InnerHero eyebrow={f.eyebrow} title={"Shoe shine machines for "+f.name.toLowerCase()+"."} intro={f.intro} image={f.image}><div className="hero-actions"><a className="button gold" href="/order-electric-shoe-shine-machines">Discuss your facility</a></div></InnerHero><section className="section detail-grid"><div><p className="eyebrow dark">PLACEMENT CONTEXT</p><h2>Where to place a shoe shine machine</h2><p>{f.context}</p></div><aside><h2>PLACEMENT IDEAS</h2>{f.placement.map(x=><span key={x}>{x}</span>)}</aside></section><section className="metal-band"><div><p className="eyebrow">PLAN THE COMPLETE SETUP</p><h2>Machine, sign, polish and ownership routine.</h2></div><ol><li><b>01</b><span>Confirm the model and finish.</span></li><li><b>02</b><span>Reserve power and safe floor space.</span></li><li><b>03</b><span>Add visible usage signage.</span></li><li><b>04</b><span>Assign refill and inspection responsibility.</span></li></ol></section><FAQ eyebrow="FACILITY QUESTIONS" title={"Planning shoe care for "+f.name.toLowerCase()+"."} items={faq}/><CTA/><JsonLd data={{"@context":"https://schema.org","@type":"Service",name:"Automatic shoe shine machines for "+f.name.toLowerCase(),description:f.intro,provider:{"@type":"Organization",name:"ShoeShiner",telephone:"+18886632244"},areaServed:"Canada"}}/></main></SiteShell>}
+
+function LocationsPage(){return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["LOCATIONS"]]}/><InnerHero eyebrow="COMMERCIAL SUPPORT ACROSS CANADA" title="Shoe shine machines across Canada" intro="Explore placement and ownership considerations for major Canadian markets." image="/legacy-assets/shoeshiner-electri-ff59089cf5.jpg"/><section className="section"><div className="section-heading"><p className="eyebrow dark">CANADIAN CITY GUIDES</p><h2>Plan for weather, traffic and property type.</h2><p>Each inquiry is reviewed for the actual facility, machine, supplies, destination and timing.</p></div><div className="city-grid">{cities.map(c=><a href={"/locations/"+c.slug} key={c.slug}><span>{c.province.toUpperCase()}</span><h2>{c.name}</h2><p>{c.region}</p><b>View city guide</b></a>)}</div></section><CTA/></main></SiteShell>}
+function CityPage({slug}:{slug:string}){const c=cityBySlug.get(slug)!;const faq:Array<[string,string]>=[["Does ShoeShiner supply automatic shoe shine machines in "+c.name+"?","ShoeShiner accepts commercial inquiries for machines, polish and parts in "+c.name+" and "+c.region+". Product and delivery availability are confirmed with the quote."],["What facilities in "+c.name+" are a good fit?","Common applications include "+c.sectors.join(", ").toLowerCase()+". Consider available floor space, typical traffic and nearby power when selecting a model."],["What affects delivery and installation planning in "+c.name+"?","Machine availability, finish, destination, site access and timing all affect the delivery plan. Share the required date and placement details at the start."]];return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["LOCATIONS","/locations"],[c.name.toUpperCase()]]}/><InnerHero eyebrow={c.province.toUpperCase()+" FACILITY AMENITIES"} title={"Automatic shoe shine machines in "+c.name+"."} intro={"Commercial machines, polish, signage and parts inquiries for facilities in "+c.name+" and "+c.region+"."} image={c.image}><div className="hero-actions"><a className="button gold" href="/order-electric-shoe-shine-machines">Request local pricing</a></div></InnerHero><section className="section detail-grid"><div><p className="eyebrow dark">LOCAL FACILITY CONTEXT</p><h2>Plan for the building and the season.</h2><p>{c.context}</p><h3>Nearby planning areas</h3><div className="tags">{c.nearby.map(x=><span key={x}>{x}</span>)}</div></div><aside><h2>COMMON FACILITY TYPES</h2>{c.sectors.map(x=><span key={x}>{x}</span>)}</aside></section><section className="product-directions"><div><img src="/legacy-assets/polifix-2-plus-2bcef897d9.png" alt="Automatic commercial shoe shine machine"/></div><div><p className="eyebrow">COMPLETE FACILITY REQUEST</p><h2>One quote can cover the machine and its support products.</h2><ul><li>Automatic shoe shine machine</li><li>Neutral or black polish refills</li><li>Black, white or grey signage</li><li>Replacement-part requirements</li></ul></div></section><FAQ eyebrow={c.name.toUpperCase()+" QUESTIONS"} title="What local facility teams ask." items={faq}/><CTA title={"Plan a shoe care amenity in "+c.name+"."}/><JsonLd data={{"@context":"https://schema.org","@type":"Service",name:"Automatic shoe shine machines in "+c.name,provider:{"@type":"Organization",name:"ShoeShiner",telephone:"+18886632244"},areaServed:{"@type":"City",name:c.name,containedInPlace:{"@type":"AdministrativeArea",name:c.province}},description:c.context}}/><JsonLd data={{"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}}/></main></SiteShell>}
+
+function GuidesPage(){return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["GUIDES"]]}/><InnerHero eyebrow="SHOE CARE FACILITY GUIDES" title="Shoe shine machine guides" intro="Practical guidance for choosing, locating and maintaining an automatic shoe shine machine." image="/legacy-assets/shoeshiner-about-o-c82c1eabc2.jpg"/><section className="section"><div className="guide-grid">{Object.entries(guides).map(([slug,g])=><a href={"/guides/"+slug} key={slug}><div><img loading="lazy" src={g.image} alt=""/></div><article><h2>{g.title}</h2><p>{g.intro}</p><b>Read guide</b></article></a>)}</div></section><CTA/></main></SiteShell>}
+function GuidePage({slug}:{slug:string}) {
+  const g=guideBySlug.get(slug)!;
+  const sections=g.sections.map(([heading,body])=>({heading,body,id:heading.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"")}));
+  return <SiteShell><main id="main-content" tabIndex={-1}>
+    <Breadcrumbs items={[["HOME","/"],["GUIDES","/guides"],[g.title]]}/>
+    <InnerHero eyebrow="Facility guide" title={g.title} intro={g.intro} image={g.image}/>
+    <section className="section article-layout">
+      <aside><nav aria-label="In this guide" className={styles.contents}><h2>In this guide</h2>{sections.map(s=><a key={s.id} href={"#"+s.id}>{s.heading}</a>)}</nav></aside>
+      <article>{sections.map(s=><section key={s.id}><h2 id={s.id} className={styles.anchor} tabIndex={-1}>{s.heading}</h2><p>{s.body}</p></section>)}</article>
+    </section><CTA/>
+  </main></SiteShell>
+}
+
+function ClientsPage(){const logos=[["oxford-45ff744338.png","Oxford Properties"],["brookfield-4289eff41b.png","Brookfield"],["colliers-02a0547f9f.png","Colliers"],["quadreal-2c04cdb156.png","QuadReal"],["jw-marriott-6d98b00433.png","JW Marriott"],["yorkdale-3b7c0bef36.png","Yorkdale"],["riocan-3980d6609f.png","RioCan"],["granite-club-0104a419bf.png","Granite Club"],["calgary-stampede-67f2a4fdf5.png","Calgary Stampede"],["hockey-canada-2b7ecc9856.png","Hockey Canada"],["thewell-096481fb43.png","The Well"],["chick-fil-a-952074c328.png","Chick-fil-A"]];return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["FEATURED CLIENTS"]]}/><InnerHero eyebrow="COMMERCIAL FACILITIES" title="Organizations featured by ShoeShiner." intro="Explore the property groups, hotels, clubs and other organizations featured by ShoeShiner." image="/legacy-assets/shoeshiner-clients-55759f0501.jpg"/><section className="section"><div className="logo-grid">{logos.map(([logo,name])=><div key={logo}><img loading="lazy" src={"/legacy-assets/"+logo} alt={name+" logo"}/></div>)}</div></section><CTA title="Add a practical amenity to your facility."/></main></SiteShell>}
+function AboutPage(){return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["ABOUT"]]}/><InnerHero eyebrow="ABOUT AUTOMATIC SHOE CARE" title="About ShoeShiner" intro="ShoeShiner helps commercial facilities select automatic shoe polishing machines and keep them supported with polish, signage and parts." image="/legacy-assets/shoeshiner-about-o-f144a4e7be.jpg"/><section className="section story-grid"><div><p className="eyebrow dark">HOW THE MACHINE WORKS</p><h2>Brush. Apply. Buff.</h2></div><div><p>An automatic shoe polishing machine uses motorized brushes to remove surface debris, apply compatible polish and buff leather footwear. Configurations vary by model.</p><p>Commercial selection involves more than the machine itself. Footprint, finish, user traffic, placement, refill access, signage and maintenance all shape the ownership experience.</p><p>ShoeShiner is a brand of Facility Unlimited Corp.</p></div></section><CTA/></main></SiteShell>}
+function OrderPage({interest}:{interest?:string|string[]}) {
+  const selection=typeof interest==="string" ? interestOptions.get(interest) : undefined;
+  return <SiteShell><main id="main-content" tabIndex={-1}>
+    <Breadcrumbs items={[["HOME","/"],["REQUEST PRICING"]]}/>
+    <section className={styles.inquiry}>
+      <div className={styles.inquiryIntro}>
+        <p className={styles.kicker}>Commercial inquiries</p>
+        <h1>Request pricing</h1>
+        <p>Tell us which machine, supplies or parts you need and where they are going. ShoeShiner will follow up with options for your facility.</p>
+        <div className={styles.contactInfo}><h2>Prefer to call or email?</h2><a href={phoneHref}>{phoneDisplay}</a><a href={"mailto:"+email}>{email}</a></div>
+      </div>
+      <form className={styles.form} action="https://formspree.io/f/myewaykj" method="POST">
+        <input type="hidden" name="_subject" value="New ShoeShiner.ca commercial inquiry"/>
+        <p className={styles.requiredNote}>Fields marked * are required.</p>
+        <fieldset><legend>Contact details</legend><div className={styles.fields}>
+          <label>Name *<input name="name" required autoComplete="name"/></label>
+          <label>Work email *<input type="email" name="email" required autoComplete="email"/></label>
+          <label>Organization<input name="organization" autoComplete="organization"/></label>
+          <label>Phone<input type="tel" name="phone" autoComplete="tel"/></label>
+        </div></fieldset>
+        <fieldset><legend>Facility and request</legend><div className={styles.fields}>
+          <label>Facility city *<input name="city" required autoComplete="address-level2"/></label>
+          <label>Facility type<select name="facility_type" defaultValue=""><option value="">Select a facility type</option>{facilities.map(f=><option key={f.slug}>{f.name}</option>)}<option>Other commercial facility</option></select></label>
+          <label className={styles.wide}>Product or model<select name="interest" defaultValue={selection ?? "Automatic shoe shine machine"}><option>Automatic shoe shine machine</option><optgroup label="Machines">{machines.map(m=><option key={m.slug}>{m.name}</option>)}</optgroup><optgroup label="Supplies and support">{Object.values(supplyInterests).map(name=><option key={name}>{name}</option>)}</optgroup></select></label>
+          <label>Quantity<input name="quantity" type="number" min={1} step={1} inputMode="numeric"/></label>
+          <label>Needed by<input type="date" name="required_date"/></label>
+          <label className={styles.wide}>How can we help? *<textarea name="message" rows={4} required aria-describedby="message-tip"/></label>
+          <p id="message-tip" className={styles.fieldHint}>Share the planned location, finish preference or details about the part you need.</p>
+        </div></fieldset>
+        <p className={styles.consent}>ShoeShiner may contact you about this inquiry. <a href="/legal">Privacy &amp; terms</a></p>
+        <button className="button gold" type="submit">Send pricing request</button>
+      </form>
+    </section>
+  </main></SiteShell>
+}
+function LegalPage(){return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["PRIVACY & TERMS"]]}/><InnerHero eyebrow="WEBSITE INFORMATION" title="Privacy & terms." intro="How information submitted through this website is handled and the general conditions for using ShoeShiner.ca." image="/legacy-assets/shoeshiner-warrant-aa0b128f40.jpg"/><section className="section legal-copy"><h2>Information submitted through forms</h2><p>Information you provide may be used by ShoeShiner and Facility Unlimited Corp. to respond to your inquiry, prepare product or service information and maintain business records. Do not submit confidential information that is not required for the inquiry.</p><h2>Website information</h2><p>Product descriptions, availability, finish options, specifications, delivery timing and support details may change. Confirm the current product and commercial terms in your written quote or order documentation.</p><h2>Warranty information</h2><p>Warranty coverage is subject to the applicable manufacturer terms, proper installation, correct use and maintenance. Contact ShoeShiner for the terms relevant to a particular machine.</p><h2>Contact</h2><p>Questions about this website or submitted information can be directed to <a href={"mailto:"+email}>{email}</a>.</p></section></main></SiteShell>}
+
+const legacyCities:Record<string,string>={
+  "buy-automatic-shoe-shine-machines-in-toronto-canada":"toronto","buy-automatic-shoe-shine-machines-in-vancouver-canada":"vancouver","buy-automatic-shoe-shine-machines-in-montreal-canada":"montreal","buy-automatic-shoe-shine-machines-in-calgary-canada":"calgary","buy-automatic-shoe-shine-machines-in-edmonton-canada":"edmonton","electric-shoe-shine-machines-in-ottawa-ontario":"ottawa"
+};
+export default async function CatchAll({params,searchParams}:Props){const {slug}=await params;const path=slug.join("/");
+  if(slug.length > 2) notFound();
+  if(path==="other-products-for-commercial-facilities")permanentRedirect("/supplies");
+  if(path==="machines")permanentRedirect("/automatic-shoe-polishing-machines");
+  if(path==="about")permanentRedirect("/about-electric-shoe-shine-machines");
+  if(path==="order")permanentRedirect("/order-electric-shoe-shine-machines");
+  if(path==="clients")permanentRedirect("/facilities-that-use-shoe-polishing-machines");
+  if(path==="blog")permanentRedirect("/guides");
+  if(Object.hasOwn(legacyCities, path))permanentRedirect("/locations/"+legacyCities[path]);
+  if(path==="automatic-shoe-polishing-machines")return <MachinesPage/>;
+  if(slug[0]==="machines"&&slug[1]&&machineBySlug.has(slug[1]))return <MachinePage slug={slug[1]}/>;
+  if(path==="supplies")return <SuppliesPage/>;
+  if(path==="shoe-polish-and-shine-cream-refill")return <SupplyPage type="polish"/>;
+  if(path==="shoe-polishing-signs")return <SupplyPage type="signs"/>;
+  if(path==="replacement-parts-for-shoe-shine-machines")return <SupplyPage type="parts"/>;
+  if(path==="shoe-shine-machines-warranty")return <SupplyPage type="warranty"/>;
+  if(path==="facilities")return <FacilitiesPage/>;
+  if(slug[0]==="facilities"&&slug[1]&&facilityBySlug.has(slug[1]))return <FacilityPage slug={slug[1]}/>;
+  if(path==="locations")return <LocationsPage/>;
+  if(slug[0]==="locations"&&slug[1]&&cityBySlug.has(slug[1]))return <CityPage slug={slug[1]}/>;
+  if(path==="guides")return <GuidesPage/>;
+  if(slug[0]==="guides"&&slug[1]&&guideBySlug.has(slug[1]))return <GuidePage slug={slug[1]}/>;
+  if(path==="facilities-that-use-shoe-polishing-machines")return <ClientsPage/>;
+  if(path==="about-electric-shoe-shine-machines")return <AboutPage/>;
+  if(path==="order-electric-shoe-shine-machines")return <OrderPage interest={(await searchParams)?.interest}/>;
+  if(path==="legal")return <LegalPage/>;
+  notFound();
+}
