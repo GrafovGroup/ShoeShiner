@@ -1,5 +1,6 @@
 import { machineBySlug } from "./content";
 import { featuredInstallations } from "./installation-collection";
+import { pricingHref } from "./site-data";
 import galleryData from "./machine-galleries.json";
 import type { GalleryPhoto, GalleryVideo, MachineMedia } from "./machine-gallery";
 import styles from "./home.module.css";
@@ -33,8 +34,12 @@ export function HomeInstallations() {
               )}
               <figcaption>
                 <h3>{group === "videos" ? selection.venue : item.caption}</h3>
-                <a className={group === "installations" ? styles.photoGalleryLink : styles.galleryLink}
-                  href={`/machines/${slug}#${id}`}>{name} gallery</a>
+                <div className={styles.installationLinks}>
+                  <a className={group === "installations" ? styles.photoGalleryLink : styles.galleryLink}
+                    href={`/machines/${slug}#${id}`}>{name} gallery</a>
+                  <a className={styles.pricingLink} href={pricingHref(slug)}
+                    aria-label={`Request pricing for ${name}`}>Request pricing</a>
+                </div>
               </figcaption>
             </figure>
           );

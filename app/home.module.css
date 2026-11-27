@@ -228,20 +228,19 @@
   object-fit: contain;
   background: #141713;
 }
-.installation figcaption {
+.installation figcaption { padding-top: .8rem; }
+.installationLinks {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  gap: .2rem 1rem;
-  padding-top: .8rem;
+  gap: 0 1rem;
 }
 .installation h3 {
   font-size: clamp(1.2rem, 1.8vw, 1.65rem);
   font-weight: 600;
   letter-spacing: -.03em;
 }
-.photoGalleryLink, .galleryLink {
+.photoGalleryLink, .galleryLink, .pricingLink {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -251,6 +250,7 @@
   text-underline-offset: .25em;
 }
 .photoGalleryLink::after { position: absolute; inset: 0; content: ""; }
+.pricingLink { position: relative; z-index: 1; }
 .installation a:hover { text-decoration-thickness: 2px; }
 .home .installation a:focus-visible { outline-color: #f0ce85; }
 @media (min-width: 100rem) {
