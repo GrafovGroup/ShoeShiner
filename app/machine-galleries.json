@@ -18,13 +18,15 @@
         "src": "/gallery/locations/ellipse-atrium.webp",
         "alt": "Three-brush Ellipse in a tiled atrium framed by tall planters.",
         "caption": "Atrium installation",
-        "thumb": "/gallery/thumbs/locations/ellipse-atrium.webp"
+        "thumb": "/gallery/thumbs/locations/ellipse-atrium.webp",
+        "facility": "other"
       },
       {
         "src": "/gallery/locations/ellipse-moscow.webp",
         "alt": "Ellipse beside the entrance doors of a Moscow building.",
         "caption": "Moscow entrance",
-        "thumb": "/gallery/thumbs/locations/ellipse-moscow.webp"
+        "thumb": "/gallery/thumbs/locations/ellipse-moscow.webp",
+        "facility": "other"
       }
     ],
     "videos": []
@@ -49,25 +51,29 @@
         "alt": "Brushed-steel Ellipse Plus beside a mirror in a tiled alcove.",
         "caption": "Bayview Village",
         "thumb": "/gallery/thumbs/installations/ellipse-plus-1440.webp",
-        "id": "photo-bayview-village"
+        "id": "photo-bayview-village",
+        "facility": "shopping-centres"
       },
       {
         "src": "/gallery/locations/ellipse-plus-yorkdale.webp",
         "alt": "The silver Ellipse Plus against a wood-clad column by the Yorkdale elevators.",
         "caption": "Yorkdale elevator lobby",
-        "thumb": "/gallery/thumbs/locations/ellipse-plus-yorkdale.webp"
+        "thumb": "/gallery/thumbs/locations/ellipse-plus-yorkdale.webp",
+        "facility": "shopping-centres"
       },
       {
         "src": "/gallery/locations/ellipse-plus-royal-bank-plaza.webp",
         "alt": "An Ellipse Plus beside a stainless-steel column and planter at Royal Bank Plaza.",
         "caption": "Royal Bank Plaza",
-        "thumb": "/gallery/thumbs/locations/ellipse-plus-royal-bank-plaza.webp"
+        "thumb": "/gallery/thumbs/locations/ellipse-plus-royal-bank-plaza.webp",
+        "facility": "offices"
       },
       {
         "src": "/gallery/locations/ellipse-plus-ocean-aviation.webp",
         "alt": "An Ellipse Plus next to a window and lounge seating at Ocean Aviation.",
         "caption": "Ocean Aviation lounge",
-        "thumb": "/gallery/thumbs/locations/ellipse-plus-ocean-aviation.webp"
+        "thumb": "/gallery/thumbs/locations/ellipse-plus-ocean-aviation.webp",
+        "facility": "aviation"
       }
     ],
     "videos": [
@@ -75,7 +81,8 @@
         "src": "/gallery/videos/ellipse-plus.mp4",
         "poster": "/gallery/videos/ellipse-plus.webp",
         "alt": "A brown leather shoe moves beneath the brushes at the base of the curved stainless-steel cabinet.",
-        "caption": "Using the Ellipse Plus at Bayview Village"
+        "caption": "Using the Ellipse Plus at Bayview Village",
+        "facility": "shopping-centres"
       }
     ]
   },
@@ -93,7 +100,8 @@
         "src": "/gallery/locations/quadro-plus-coat-room.webp",
         "alt": "Stainless-steel Quadro Plus in an alcove between a coat rail and a bench.",
         "caption": "Coatroom installation",
-        "thumb": "/gallery/thumbs/locations/quadro-plus-coat-room.webp"
+        "thumb": "/gallery/thumbs/locations/quadro-plus-coat-room.webp",
+        "facility": "other"
       }
     ],
     "videos": []
@@ -132,26 +140,30 @@
         "src": "/installations/polifix-2-1440.webp",
         "alt": "Chrome Polifix 2 with an upright handle against a marble lobby wall.",
         "caption": "333 Bay Street",
-        "thumb": "/gallery/thumbs/installations/polifix-2-1440.webp"
+        "thumb": "/gallery/thumbs/installations/polifix-2-1440.webp",
+        "facility": "offices"
       },
       {
         "src": "/gallery/locations/polifix-2-eaton-centre.webp",
         "alt": "Polifix 2 on a marble floor below patterned wall panels at CF Toronto Eaton Centre.",
         "caption": "CF Toronto Eaton Centre",
         "thumb": "/gallery/thumbs/locations/polifix-2-eaton-centre.webp",
-        "id": "photo-eaton-centre"
+        "id": "photo-eaton-centre",
+        "facility": "shopping-centres"
       },
       {
         "src": "/gallery/locations/polifix-2-yonge.webp",
         "alt": "Polifix 2 alongside a yellow built-in bench in the lobby at 5775 Yonge Street.",
         "caption": "5775 Yonge Street",
-        "thumb": "/gallery/thumbs/locations/polifix-2-yonge.webp"
+        "thumb": "/gallery/thumbs/locations/polifix-2-yonge.webp",
+        "facility": "offices"
       },
       {
         "src": "/gallery/locations/polifix-2-york-heritage.webp",
         "alt": "Front view of a Polifix 2 against a white wall in a York Heritage property.",
         "caption": "York Heritage lobby",
-        "thumb": "/gallery/thumbs/locations/polifix-2-york-heritage.webp"
+        "thumb": "/gallery/thumbs/locations/polifix-2-york-heritage.webp",
+        "facility": "offices"
       }
     ],
     "videos": [
@@ -159,7 +171,8 @@
         "src": "/gallery/videos/polifix-2.mp4",
         "poster": "/gallery/videos/polifix-2.webp",
         "alt": "A visitor grips the upright handle and moves a black boot against the brushes beneath the chrome housing.",
-        "caption": "Using the Polifix 2 at York Heritage"
+        "caption": "Using the Polifix 2 at York Heritage",
+        "facility": "offices"
       }
     ]
   },
@@ -195,7 +208,8 @@
         "src": "/gallery/locations/polifix-2-plus-showroom.webp",
         "alt": "A Polifix 2 Plus with a wraparound rail and gold-toned brush cover on a showroom floor.",
         "caption": "Showroom display",
-        "thumb": "/gallery/thumbs/locations/polifix-2-plus-showroom.webp"
+        "thumb": "/gallery/thumbs/locations/polifix-2-plus-showroom.webp",
+        "facility": "showrooms"
       }
     ],
     "videos": []
@@ -330,13 +344,15 @@
         "src": "/installations/elegance-couleur-1440.webp",
         "alt": "The low-profile Elégance Couleur against wood panelling at the Granite Club.",
         "caption": "Granite Club",
-        "thumb": "/gallery/thumbs/installations/elegance-couleur-1440.webp"
+        "thumb": "/gallery/thumbs/installations/elegance-couleur-1440.webp",
+        "facility": "clubs"
       },
       {
         "src": "/gallery/locations/elegance-couleur-steeles.webp",
         "alt": "A black Elégance Couleur at the base of a stone wall at SteelesTech.",
         "caption": "SteelesTech entrance",
-        "thumb": "/gallery/thumbs/locations/elegance-couleur-steeles.webp"
+        "thumb": "/gallery/thumbs/locations/elegance-couleur-steeles.webp",
+        "facility": "offices"
       }
     ],
     "videos": [
@@ -344,7 +360,8 @@
         "src": "/gallery/videos/elegance-couleur.mp4",
         "poster": "/gallery/videos/elegance-couleur.webp",
         "alt": "A shoe meets the brushes on the low black machine beside a wood-panelled wall.",
-        "caption": "Using the Elégance Couleur at the Granite Club"
+        "caption": "Using the Elégance Couleur at the Granite Club",
+        "facility": "clubs"
       }
     ]
   },
@@ -382,19 +399,22 @@
         "src": "/installations/elegance-couleur-plus-1440.webp",
         "alt": "Graphite Elégance Couleur Plus in front of a wood-panelled wall at the Granite Club.",
         "caption": "Granite Club",
-        "thumb": "/gallery/thumbs/installations/elegance-couleur-plus-1440.webp"
+        "thumb": "/gallery/thumbs/installations/elegance-couleur-plus-1440.webp",
+        "facility": "clubs"
       },
       {
         "src": "/gallery/locations/elegance-couleur-plus-four-seasons.webp",
         "alt": "Graphite Elégance Couleur Plus along a hotel corridor at Four Seasons.",
         "caption": "Four Seasons hotel corridor",
-        "thumb": "/gallery/thumbs/locations/elegance-couleur-plus-four-seasons.webp"
+        "thumb": "/gallery/thumbs/locations/elegance-couleur-plus-four-seasons.webp",
+        "facility": "hotels"
       },
       {
         "src": "/gallery/locations/elegance-couleur-plus-office.webp",
         "alt": "A silver Elégance Couleur Plus in front of glass office partitions.",
         "caption": "Glass-fronted office",
-        "thumb": "/gallery/thumbs/locations/elegance-couleur-plus-office.webp"
+        "thumb": "/gallery/thumbs/locations/elegance-couleur-plus-office.webp",
+        "facility": "offices"
       }
     ],
     "videos": [
@@ -403,7 +423,8 @@
         "poster": "/gallery/videos/elegance-couleur-plus.webp",
         "alt": "The camera moves from a side view to the front of an installed dark cabinet, revealing its handle, foot mat and brush compartment.",
         "caption": "Elégance Couleur Plus installation at Four Seasons",
-        "id": "video-four-seasons"
+        "id": "video-four-seasons",
+        "facility": "hotels"
       }
     ]
   },
@@ -452,13 +473,15 @@
         "src": "/gallery/locations/elegance-nature-condominium.webp",
         "alt": "Wood-finished Elégance Nature on a hardwood floor beside a condominium window.",
         "caption": "Condominium installation",
-        "thumb": "/gallery/thumbs/locations/elegance-nature-condominium.webp"
+        "thumb": "/gallery/thumbs/locations/elegance-nature-condominium.webp",
+        "facility": "residential"
       },
       {
         "src": "/gallery/locations/elegance-nature-brick-wall.webp",
         "alt": "Wood-finished Elégance Nature on tile against a textured brick wall.",
         "caption": "Tiled entrance",
-        "thumb": "/gallery/thumbs/locations/elegance-nature-brick-wall.webp"
+        "thumb": "/gallery/thumbs/locations/elegance-nature-brick-wall.webp",
+        "facility": "other"
       }
     ],
     "videos": [
@@ -466,7 +489,8 @@
         "src": "/gallery/videos/elegance-nature.mp4",
         "poster": "/gallery/videos/elegance-nature.webp",
         "alt": "A brown leather shoe meets the polishing brushes beneath the curved wood-finish housing.",
-        "caption": "Using the Elégance Nature in a condo"
+        "caption": "Using the Elégance Nature in a condo",
+        "facility": "residential"
       }
     ]
   },
@@ -505,7 +529,8 @@
         "src": "/gallery/locations/elegance-nature-plus-club.webp",
         "alt": "Wood-grain Elégance Nature Plus set between two doorways at a club.",
         "caption": "Club installation",
-        "thumb": "/gallery/thumbs/locations/elegance-nature-plus-club.webp"
+        "thumb": "/gallery/thumbs/locations/elegance-nature-plus-club.webp",
+        "facility": "clubs"
       }
     ],
     "videos": [
@@ -513,7 +538,8 @@
         "src": "/gallery/videos/elegance-nature-plus.mp4",
         "poster": "/gallery/videos/elegance-nature-plus.webp",
         "alt": "A black shoe passes beneath the brushes at the base of the tall wood-grain cabinet.",
-        "caption": "Elégance Nature Plus in use"
+        "caption": "Elégance Nature Plus in use",
+        "facility": "clubs"
       }
     ]
   },
@@ -561,13 +587,15 @@
         "src": "/gallery/locations/cosmo-plus-toronto-hunt.webp",
         "alt": "Silver Cosmo Plus with its curved handle beside woodwork at the Toronto Hunt Club.",
         "caption": "Toronto Hunt Club",
-        "thumb": "/gallery/thumbs/locations/cosmo-plus-toronto-hunt.webp"
+        "thumb": "/gallery/thumbs/locations/cosmo-plus-toronto-hunt.webp",
+        "facility": "clubs"
       },
       {
         "src": "/gallery/locations/cosmo-plus-novotel.webp",
         "alt": "Cosmo Plus set into the corner of a Novotel hotel corridor.",
         "caption": "Novotel corridor",
-        "thumb": "/gallery/thumbs/locations/cosmo-plus-novotel.webp"
+        "thumb": "/gallery/thumbs/locations/cosmo-plus-novotel.webp",
+        "facility": "hotels"
       }
     ],
     "videos": [
@@ -576,7 +604,8 @@
         "poster": "/gallery/videos/cosmo-plus.webp",
         "alt": "A visitor holds the top grip and works a shoe under the brushes of a silver machine on a carpeted floor.",
         "caption": "Using the Cosmo Plus at Novotel",
-        "id": "video-novotel"
+        "id": "video-novotel",
+        "facility": "hotels"
       }
     ]
   }

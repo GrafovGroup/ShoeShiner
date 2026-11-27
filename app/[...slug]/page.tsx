@@ -3,6 +3,8 @@ import { JsonLd, pageMetadata, pageSummaries, siteOrigin as base } from "../seo"
 import {notFound,permanentRedirect} from "next/navigation";
 import {cities,cityBySlug,facilities,facilityBySlug,guideBySlug,guides,machineBySlug,machines,operatingManual} from "../content";
 import {SiteShell} from "../site-shell";
+import { InstallationBrowser } from "../installation-browser";
+import { installationItems, installationMachines } from "../installation-collection";
 import styles from "../interior.module.css";
 import galleryData from "../machine-galleries.json";
 import { MachineGallery, type MachineMedia } from "../machine-gallery";
@@ -15,7 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const path = "/" + slug.join("/");
   if (slug.length === 1 && Object.hasOwn(pageSummaries, slug[0])) {
-    return pageMetadata(path, ...pageSummaries[slug[0]]);
+    const image = path === "/installations" ? "/gallery/locations/polifix-2-eaton-centre.webp" : undefined;
+    return pageMetadata(path, ...pageSummaries[slug[0]], image);
   }
 
   if (slug.length === 2) {
@@ -277,6 +280,15 @@ export default async function CatchAll({params,searchParams}:Props){const {slug}
   if(path==="shoe-polishing-signs")return <SupplyPage type="signs"/>;
   if(path==="replacement-parts-for-shoe-shine-machines")return <SupplyPage type="parts"/>;
   if(path==="shoe-shine-machines-warranty")return <SupplyPage type="warranty"/>;
+  if(path==="installations") {
+    const query = await searchParams;
+    const first = (value: string | string[] | undefined) => Array.isArray(value) ? value[0] ?? "" : value ?? "";
+    return <SiteShell><main id="main-content" tabIndex={-1}>
+      <Breadcrumbs items={[["Home","/"],["Installations"]]}/>
+      <InstallationBrowser items={installationItems} machines={installationMachines}
+        initial={{machine:first(query?.machine),facility:first(query?.facility)}}/>
+    </main></SiteShell>;
+  }
   if(path==="facilities")return <FacilitiesPage/>;
   if(slug[0]==="facilities"&&slug[1]&&facilityBySlug.has(slug[1]))return <FacilityPage slug={slug[1]}/>;
   if(path==="locations")return <LocationsPage/>;

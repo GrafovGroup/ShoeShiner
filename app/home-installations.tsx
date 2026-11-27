@@ -1,22 +1,20 @@
 import { machineBySlug } from "./content";
+import { featuredInstallations } from "./installation-collection";
 import galleryData from "./machine-galleries.json";
 import type { GalleryPhoto, GalleryVideo, MachineMedia } from "./machine-gallery";
 import styles from "./home.module.css";
 
 const galleries: Record<string, MachineMedia> = galleryData;
-const selections = [
-  { slug: "polifix-2", id: "photo-eaton-centre", group: "installations", width: 1200 },
-  { slug: "elegance-couleur-plus", id: "video-four-seasons", group: "videos", venue: "Four Seasons" },
-  { slug: "ellipse-plus", id: "photo-bayview-village", group: "installations", width: 1440 },
-  { slug: "cosmo-plus", id: "video-novotel", group: "videos", venue: "Novotel" },
-] as const;
 
 export function HomeInstallations() {
   return (
     <section id="real-installations" className={styles.installations} aria-labelledby="installations-title">
-      <h2 id="installations-title">Real installations</h2>
+      <div className={styles.installationsHeading}>
+        <h2 id="installations-title">Real installations</h2>
+        <a className={styles.galleryLink} href="/installations">View all installations</a>
+      </div>
       <div className={styles.installationGrid}>
-        {selections.map(selection => {
+        {featuredInstallations.map(selection => {
           const { slug, id, group } = selection;
           const name = machineBySlug.get(slug)!.name;
           const item: GalleryPhoto | GalleryVideo | undefined = galleries[slug][group].find(entry => entry.id === id);
