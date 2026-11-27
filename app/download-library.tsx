@@ -1,5 +1,6 @@
 import { machines, machineBySlug, operatingManual, type Machine } from "./content";
 import { currentManual, earlierManual, machineDocuments } from "./machine-documents";
+import { pricingHref } from "./site-data";
 import galleryData from "./machine-galleries.json";
 import styles from "./download-library.module.css";
 
@@ -9,10 +10,12 @@ type Props = { model?: QueryValue; type?: QueryValue };
 const sortedModels = [...machines].sort((a, b) => a.name.localeCompare(b.name, "en-CA"));
 const galleries: Record<string, { finishes: { src: string; thumb?: string }[] }> = galleryData;
 
-function MachineDetailsLink({ machine }: { machine: Machine }) {
+function MachineLinks({ machine }: { machine: Machine }) {
   return (
-    <a className={styles.detailsLink} href={`/machines/${machine.slug}`}
-      aria-label={`View machine details for ${machine.name}`}>View machine details</a>
+    <span className={styles.machineLinks}>
+      <a href={`/machines/${machine.slug}`} aria-label={`View machine details for ${machine.name}`}>View machine details</a>
+      <a href={pricingHref(machine.slug)} aria-label={`Request pricing for ${machine.name}`}>Request pricing</a>
+    </span>
   );
 }
 
@@ -58,7 +61,7 @@ export function DownloadLibrary({ model, type }: Props) {
 
         <div className={styles.summary}>
           <p className={styles.count} role="status">{count} {count === 1 ? "document" : "documents"}{selected ? " for " + selected.name : ""}</p>
-          {selected && category === "manual" && <MachineDetailsLink machine={selected} />}
+          {selected && category === "manual" && <MachineLinks machine={selected} />}
         </div>
         <div className={sheets.length && showManuals ? styles.split : styles.results}>
           {sheets.length > 0 && (
@@ -75,7 +78,7 @@ export function DownloadLibrary({ model, type }: Props) {
                         <h3>{machine.name}</h3>
                         <p className={styles.meta}>PDF · {doc.pages} {doc.pages === 1 ? "page" : "pages"} · {doc.kilobytes} KB</p>
                       </div>
-                      <MachineDetailsLink machine={machine} />
+                      <MachineLinks machine={machine} />
                       <a href={doc.href} download={doc.file} className={styles.file}
                         aria-label={"Download " + machine.name + " specification sheet (PDF)"}>Download PDF</a>
                     </li>

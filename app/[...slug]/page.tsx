@@ -12,7 +12,7 @@ import galleryData from "../machine-galleries.json";
 import { MachineGallery, type MachineMedia } from "../machine-gallery";
 import { MachineDownloads } from "../machine-downloads";
 import { DownloadLibrary } from "../download-library";
-import {email,phoneDisplay,phoneHref} from "../site-data";
+import {email,phoneDisplay,phoneHref,pricingHref} from "../site-data";
 
 const galleries: Record<string, MachineMedia> = galleryData;
 const sectionImages: Record<string, string> = {
@@ -77,15 +77,11 @@ function InnerHero({eyebrow,title,intro,image,children}:{eyebrow:string;title:st
     <div className={styles.heroImage}><img src={image} alt=""/></div>
   </section>
 }
-const orderPath = "/order-electric-shoe-shine-machines";
 const supplyInterests = {polish:"Polishing cream", signs:"Signage", parts:"Replacement parts", warranty:"Warranty support"};
 const interestOptions = new Map([
   ...machines.map(({slug,name}) => [slug,name] as const),
   ...Object.entries(supplyInterests),
 ]);
-function pricingHref(interest?:string) {
-  return interest ? orderPath + "?interest=" + encodeURIComponent(interest) : orderPath;
-}
 function CTA({title="Request pricing for your facility",interest}:{title?:string;interest?:string}) {
   return <section className="cta"><h2>{title}</h2><a className="button gold" href={pricingHref(interest)}>Request pricing</a></section>
 }
@@ -102,7 +98,7 @@ function MachinesPage() {
   return <SiteShell><main id="main-content" tabIndex={-1}>
     <Breadcrumbs items={[["HOME","/"],["MACHINES"]]}/>
     <InnerHero eyebrow="Machine catalogue" title="Commercial shoe shine machines" intro="Compare compact floor units, freestanding machines and enclosed models for offices, hotels and other commercial facilities." image="/legacy-assets/shoeshiner-electri-ff59089cf5.jpg">
-      <div className="hero-actions"><a className="button gold" href="#compare-models">Compare models</a><a className={styles.inlineLink} href={orderPath}>Request pricing</a></div>
+      <div className="hero-actions"><a className="button gold" href="#compare-models">Compare models</a><a className={styles.inlineLink} href={pricingHref()}>Request pricing</a></div>
     </InnerHero>
     <section className={styles.comparison} id="compare-models" aria-labelledby="comparison-heading">
       <div className={styles.sectionIntro}>
