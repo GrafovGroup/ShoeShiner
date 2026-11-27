@@ -31,7 +31,7 @@ export function MachineGallery({name, media}: {name: string; media: MachineMedia
     {id: "finishes", title: "Finishes", items: media.finishes},
     {id: "installations", title: "Installations", items: media.installations},
     {id: "videos", title: "Videos", items: media.videos},
-  ];
+  ].filter(group => group.items.length > 0);
   const items: GalleryItem[] = [...media.finishes, ...media.installations, ...media.videos];
   const current = selected === null ? undefined : items[selected];
 
@@ -50,9 +50,13 @@ export function MachineGallery({name, media}: {name: string; media: MachineMedia
     <header className={styles.heading}>
       <h2 id="gallery-title">{name} gallery</h2>
       <p>Select a photo for a closer look.</p>
+      {groups.length > 1 && <nav className={styles.jumpLinks} aria-label="Gallery sections">
+        <span>Jump to</span>
+        {groups.map(({id, title}) => <a key={id} href={"#" + id}>{title}</a>)}
+      </nav>}
     </header>
-    {groups.map(({id, title, items: groupItems}) => groupItems.length > 0 && (
-      <section key={id} id={id} className={styles.group} aria-labelledby={id+"-title"}>
+    {groups.map(({id, title, items: groupItems}) => (
+      <section key={id} id={id} tabIndex={-1} className={styles.group} aria-labelledby={id+"-title"}>
         <div className={styles.groupTitle}>
           <h3 id={id+"-title"}>{title}</h3>
           {id === "finishes" && media.sourceUrl &&

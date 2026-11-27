@@ -18,7 +18,7 @@ export const pageSummaries: Record<string, [string, string]> = {
   "shoe-shine-machines-warranty":["Shoe Shine Machine Warranty & Parts Support","ShoeShiner machine warranty information, long-term parts availability and ownership support."],
   "about-electric-shoe-shine-machines":["About ShoeShiner","Learn about automatic shoe polishing machines and ShoeShiner commercial facility support."],
   "order-electric-shoe-shine-machines":["Request Shoe Shine Machine Pricing","Share your facility, preferred machine, location and timing for a commercial ShoeShiner quote."],
-  "facilities-that-use-shoe-polishing-machines":["Facilities That Use Shoe Shine Machines","Explore organizations and commercial facilities featured by ShoeShiner."],
+  clients:["Our Clients | ShoeShiner","Browse ShoeShiner clients across hotels, aviation, real estate, retail and sports. See machines installed at Four Seasons, Ocean Aviation and Yorkdale."],
   legal:["Privacy & Website Terms","Read ShoeShiner privacy information and website terms."],
 };
 

@@ -21,6 +21,26 @@
   letter-spacing: -.045em;
 }
 .heading p, .finishNote { margin: 0; color: #525952; }
+.jumpLinks {
+  display: flex;
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .15rem clamp(.75rem, 2vw, 1.4rem);
+  font-size: .94rem;
+}
+.jumpLinks span { color: #525952; }
+.jumpLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: #45422e;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.jumpLinks a:hover { text-decoration-thickness: 2px; }
+.jumpLinks a:focus-visible { outline: 2px solid #856025; outline-offset: 3px; }
 .group {
   display: grid;
   grid-template-columns: minmax(9rem, .18fr) minmax(0, 1fr);

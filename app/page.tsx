@@ -1,4 +1,4 @@
-import { machineBySlug } from "./content";
+import { machineBySlug, machines } from "./content";
 import { SiteShell } from "./site-shell";
 import { HomeInstallations } from "./home-installations";
 import styles from "./home.module.css";
@@ -65,29 +65,35 @@ export default function Home() {
           </div>
         </section>
 
+        <HomeInstallations />
+
         <section className={styles.clientBand} aria-label="Featured clients">
-          <a className={styles.clientLabel} href="/facilities-that-use-shoe-polishing-machines">Featured clients</a>
+          <span className={styles.clientLabel}>Featured clients</span>
           <ul className={styles.clients}>
             {clients.map(([image, name]) => (
               <li key={name}><img src={`/legacy-assets/${image}`} alt={name} width={600} height={300} loading="lazy" /></li>
             ))}
           </ul>
+          <a className={styles.textLink} href="/clients">View all clients</a>
         </section>
 
         <section className={styles.range} aria-labelledby="range-title">
           <div className={styles.sectionHead}>
             <h2 id="range-title">Compare machine styles</h2>
-            <a className={styles.textLink} href={catalogue}>View all machines</a>
+            <div className={styles.rangeLinks}>
+              <a className={styles.textLink} href={catalogue + "#compare-models"}>Compare all {machines.length} models</a>
+              <a className={styles.textLink} href="/downloads">Spec sheets &amp; manuals</a>
+            </div>
           </div>
           <div className={styles.models}>
             {featuredModels.map(({ slug, fit, detail }) => {
               const model = machineBySlug.get(slug)!;
               return (
                 <article className={styles.model} key={slug}>
-                  <a className={styles.modelLink} href={`/machines/${slug}`}>
+                  <a className={styles.modelLink} href={`/machines/${slug}`} aria-labelledby={`featured-${slug}`}>
                     <div className={styles.modelPhoto}><img src={model.image} alt="" width={600} height={600} loading="lazy" /></div>
+                    <h3 id={`featured-${slug}`}>{model.name}</h3>
                     <p className={styles.modelType}>{fit}</p>
-                    <h3>{model.name}</h3>
                     <p className={styles.modelDescription}>{detail}</p>
                   </a>
                 </article>
@@ -95,8 +101,6 @@ export default function Home() {
             })}
           </div>
         </section>
-
-        <HomeInstallations />
 
         <section className={styles.buyers} aria-labelledby="buyer-title">
           <div className={styles.buyersInner}>

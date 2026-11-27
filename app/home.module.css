@@ -85,7 +85,7 @@
   border-radius: 3px;
 }
 .primaryButton:hover { background: #403d33; }
-.textLink, .clientLabel {
+.textLink {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -95,7 +95,7 @@
   text-decoration-thickness: 1px;
   text-underline-offset: .32em;
 }
-.textLink:hover, .clientLabel:hover { text-decoration-thickness: 2px; }
+.textLink:hover { text-decoration-thickness: 2px; }
 .hero .primaryButton {
   min-height: 46px;
   padding: .65rem 1.15rem;
@@ -112,24 +112,31 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  column-gap: clamp(2rem, 6vw, 6rem);
+  column-gap: clamp(1.5rem, 4vw, 5rem);
   padding-block: 1rem;
   border-bottom: 1px solid var(--rule);
 }
-.clientLabel { flex-shrink: 0; font-size: .94rem; }
+.clientLabel { flex-shrink: 0; font-size: .94rem; font-weight: 600; }
+.clientBand .textLink { flex-shrink: 0; font-size: .94rem; }
 .clients { display: grid; flex: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; padding: 0; list-style: none; }
 .clients li { display: grid; place-items: center; }
 .clients img { width: min(90%, 8.75rem); height: 3.9rem; object-fit: contain; filter: grayscale(1); }
 .range { padding-block: clamp(3.3rem, 5.5vw, 5.75rem); }
-.sectionHead { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.6rem; }
+.sectionHead, .installationsHeading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .45rem 2rem; margin-bottom: clamp(1.2rem, 2vw, 2rem); }
+.rangeLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(1rem, 2.5vw, 2.3rem); }
 .home h2 { font-size: clamp(2.25rem, 3.6vw, 3.8rem); letter-spacing: -.055em; line-height: 1.1; }
 .models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.1rem, 2.5vw, 2.6rem); }
 .modelLink { display: block; }
-.modelPhoto { display: grid; place-items: center; width: 100%; max-height: 28rem; aspect-ratio: 1.48; overflow: hidden; background: #f4f3ef; }
+.modelPhoto { display: grid; place-items: center; width: 100%; max-height: 28rem; aspect-ratio: 1.6; overflow: hidden; background: #f4f3ef; }
 .modelPhoto img { width: 85%; height: 100%; max-height: 100%; min-height: 0; object-fit: contain; mix-blend-mode: multiply; }
 .modelLink:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
-.home .modelType { margin-top: .95rem; color: #66593d; font-size: .875rem; }
-.model h3 { margin: .15rem 0 .3rem; font-size: clamp(1.27rem, 1.7vw, 1.7rem); line-height: 1.2; font-weight: 650; letter-spacing: -.035em; }
+.home .modelType { margin: .3rem 0; color: #64522e; font-size: .93rem; font-weight: 600; }
+.model h3 { display: flex; justify-content: space-between; align-items: baseline; gap: .3em; margin: 1rem 0 0; font-size: clamp(1.27rem, 1.9vw, 1.9rem); line-height: 1.2; font-weight: 650; letter-spacing: -.035em; }
+.model h3::after, .installationsHeading .textLink::after {
+  content: ""; display: inline-block; flex-shrink: 0; width: .42em; height: .42em;
+  margin: 0 .2em .1em; border-top: 1.5px solid; border-right: 1.5px solid; transform: rotate(45deg);
+}
+.installationsHeading .textLink { gap: .4em; }
 .modelDescription { max-width: 33ch; color: var(--soft-ink); line-height: 1.5; }
 .buyers { background: #f2f0ea; }
 .buyersInner {
@@ -177,8 +184,9 @@
   .hero .primaryButton { min-height: 44px; }
 }
 @media (max-width: 40rem) {
-  .clientBand { display: block; padding-block: .5rem .85rem; }
-  .clients { width: 100%; }
+  .clientBand { display: grid; grid-template-columns: 1fr auto; gap: .2rem .7rem; padding-block: .65rem .85rem; }
+  .clients { grid-row: 2; grid-column: 1 / -1; width: 100%; }
+  .clientBand .textLink { grid-column: 2; grid-row: 1; }
   .clients img { width: 94%; height: auto; aspect-ratio: 2; }
   .sectionHead { display: block; margin-bottom: .9rem; }
   .sectionHead .textLink { margin-top: .2rem; }
@@ -192,7 +200,7 @@
   }
   .modelPhoto { grid-column: 1; grid-row: 1 / 4; width: 100%; aspect-ratio: .86; }
   .model h3, .modelType, .modelDescription { grid-column: 2; }
-  .home .modelType { margin-top: 0; }
+  .model h3 { margin: 0; }
   .modelDescription { font-size: .96rem; line-height: 1.4; }
   .buyersInner { display: block; }
   .questions { margin-top: 1.45rem; }
@@ -201,61 +209,55 @@
   .modelLink { grid-template-columns: 5.25rem minmax(0, 1fr); }
 }
 
-.installations {
-  padding: clamp(3rem, 5.5vw, 5.75rem) var(--site-gutter);
-  background: #232620;
-  color: #faf9f5;
-}
-.installationsHeading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .35rem 1rem;
-}
-.installationGrid {
-  display: grid;
+.installations { padding: clamp(2.5rem, 4.4vw, 5rem) var(--site-gutter); background: #f5f3ed; }
+.photoPair, .filmPair { display: grid; column-gap: clamp(1rem, 2.4vw, 2.7rem); }
+.photoPair { grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr); }
+.filmPair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.75rem, 3vw, 3rem) clamp(1.25rem, 2.5vw, 2.6rem);
-  margin-top: clamp(1.35rem, 2.5vw, 2.5rem);
+  margin-top: clamp(1.5rem, 2.7vw, 3rem);
+  border-top: 1px solid #c9c6b9;
+  padding-top: clamp(1.45rem, 2.4vw, 2.5rem);
 }
 .installation { position: relative; min-width: 0; margin: 0; }
 .installationMedia {
   display: block;
   width: 100%;
-  height: auto;
   aspect-ratio: 16 / 9;
-  object-fit: contain;
+  height: auto;
   background: #141713;
 }
-.installation figcaption { padding-top: .8rem; }
+.photoPair .installationMedia { height: clamp(11.5rem, 25vw, 35rem); object-fit: cover; }
+.installation figcaption { padding-top: .85rem; }
 .installationLinks {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0 1rem;
+  gap: 0 1.3rem;
 }
 .installation h3 {
-  font-size: clamp(1.2rem, 1.8vw, 1.65rem);
-  font-weight: 600;
-  letter-spacing: -.03em;
+  font: 400 clamp(1.6rem, 2.6vw, 2.85rem)/1.14 Georgia, serif;
+  letter-spacing: -.045em;
 }
+.filmPair .installation { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); gap: clamp(1rem, 1.5vw, 1.8rem); align-items: center; }
+.filmPair .installation figcaption { padding: 0; }
+.filmPair h3 { font-size: clamp(1.45rem, 2vw, 2.2rem); }
+.filmPair .installationLinks { align-items: flex-start; flex-direction: column; }
+.filmPair video { object-fit: contain; }
 .photoGalleryLink, .galleryLink, .pricingLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: #e9c98c;
-  font-size: 1rem;
-  text-decoration: underline;
-  text-underline-offset: .25em;
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  text-decoration: underline; text-decoration-color: #9c8f71; text-underline-offset: .27em;
 }
+.photoGalleryLink, .galleryLink { font-weight: 600; }
 .photoGalleryLink::after { position: absolute; inset: 0; content: ""; }
-.pricingLink { position: relative; z-index: 1; }
+.pricingLink { position: relative; z-index: 1; color: #5c513b; }
 .installation a:hover { text-decoration-thickness: 2px; }
-.home .installation a:focus-visible { outline-color: #f0ce85; }
-@media (min-width: 100rem) {
-  .installationGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 70rem) {
+  .filmPair .installation { display: block; }
+  .filmPair .installation figcaption { padding-top: .75rem; }
+  .filmPair .installationLinks { flex-direction: row; }
 }
-@media (max-width: 40rem) {
-  .installationGrid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 44rem) {
+  .photoPair, .filmPair { grid-template-columns: minmax(0, 1fr); row-gap: 1.45rem; }
+  .photoPair .installationMedia { height: auto; }
+  .installationsHeading { align-items: flex-start; column-gap: 1rem; }
 }

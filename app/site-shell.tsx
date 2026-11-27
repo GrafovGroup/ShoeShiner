@@ -44,7 +44,7 @@ const footerGroups = [
   ] },
   { title: "Company", links: [
     ["About ShoeShiner", "/about-electric-shoe-shine-machines"],
-    ["Featured clients", "/facilities-that-use-shoe-polishing-machines"],
+    ["Clients", "/clients"],
     ["Privacy & terms", "/legal"],
   ] },
 ];

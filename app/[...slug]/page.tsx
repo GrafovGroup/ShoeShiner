@@ -3,6 +3,7 @@ import { JsonLd, pageMetadata, pageSummaries, siteOrigin as base } from "../seo"
 import {notFound,permanentRedirect} from "next/navigation";
 import {cities,cityBySlug,facilities,facilityBySlug,guideBySlug,guides,machineBySlug,machines,operatingManual} from "../content";
 import {SiteShell} from "../site-shell";
+import { ClientShowcase } from "../client-showcase";
 import { InstallationBrowser } from "../installation-browser";
 import { installationItems, installationMachines } from "../installation-collection";
 import styles from "../interior.module.css";
@@ -16,6 +17,7 @@ import {email,phoneDisplay,phoneHref,pricingHref} from "../site-data";
 
 const galleries: Record<string, MachineMedia> = galleryData;
 const sectionImages: Record<string, string> = {
+  clients: "/gallery/locations/ellipse-plus-yorkdale.webp",
   installations: "/gallery/locations/polifix-2-eaton-centre.webp",
   downloads: "/downloads/spec-sheet-preview.webp",
 };
@@ -24,6 +26,9 @@ type Props={params:Promise<{slug:string[]}>;searchParams?:Promise<Record<string,
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const path = "/" + slug.join("/");
+  if (path === "/facilities-that-use-shoe-polishing-machines") {
+    return pageMetadata("/clients", ...pageSummaries.clients, sectionImages.clients);
+  }
   if (slug.length === 1 && Object.hasOwn(pageSummaries, slug[0])) {
     return pageMetadata(path, ...pageSummaries[slug[0]], sectionImages[slug[0]]);
   }
@@ -94,36 +99,58 @@ function ComparisonCell({label, children}: {label: string; children: React.React
   </td>;
 }
 
-function MachinesPage() {
+const cataloguePath = "/automatic-shoe-polishing-machines";
+const families = new Map<string, { name: string; models: typeof machines }>();
+for (const machine of machines) {
+  const slug = machine.slug.split("-")[0];
+  const family = families.get(slug);
+  if (family) family.models.push(machine);
+  else families.set(slug, {name: machine.name.split(" ")[0], models: [machine]});
+}
+const familyOptions = [...families].sort(([,a], [,b]) => a.name.localeCompare(b.name, "en-CA"));
+
+function MachinesPage({family}: {family?: string | string[]}) {
+  const key = Array.isArray(family) ? family[0] : family;
+  const selectedFamily = families.get(key ?? "");
+  const visibleModels = selectedFamily?.models ?? machines;
   return <SiteShell><main id="main-content" tabIndex={-1}>
     <Breadcrumbs items={[["HOME","/"],["MACHINES"]]}/>
     <InnerHero eyebrow="Machine catalogue" title="Commercial shoe shine machines" intro="Compare compact floor units, freestanding machines and enclosed models for offices, hotels and other commercial facilities." image="/legacy-assets/shoeshiner-electri-ff59089cf5.jpg">
       <div className="hero-actions"><a className="button gold" href="#compare-models">Compare models</a><a className={styles.inlineLink} href={pricingHref()}>Request pricing</a></div>
     </InnerHero>
     <section className={styles.comparison} id="compare-models" aria-labelledby="comparison-heading">
-      <div className={styles.sectionIntro}>
-        <h2 id="comparison-heading">Compare {machines.length} models</h2>
-        <div>
-          <p id="comparison-note">Dimensions are width × depth × height. Round models use diameter (Ø) × height. Where HEUTE’s model listing and operating manual differ, both figures appear in the row.</p>
-          <a className={styles.comparisonDownloads} href="/downloads">Browse all spec sheets and manuals</a>
-        </div>
-      </div>
+      <header className={styles.comparisonIntro}>
+        <h2 id="comparison-heading">{selectedFamily ? `${selectedFamily.name} family` : `Compare ${machines.length} models`}</h2>
+        <a className={styles.comparisonDownloads} href="/downloads">Browse all spec sheets and manuals</a>
+      </header>
+      <nav className={styles.familyFilter} aria-label="Filter by model family">
+        <span className={styles.filterLabel}>Model family</span>
+        <ul>
+          <li><a href={cataloguePath + "#compare-models"} aria-current={!selectedFamily ? "true" : undefined}>All models</a></li>
+          {familyOptions.map(([slug, option]) =>
+            <li key={slug}><a href={cataloguePath + "?family=" + slug + "#compare-models"} aria-current={option === selectedFamily ? "true" : undefined}>{option.name}</a></li>
+          )}
+        </ul>
+      </nav>
+      <p className={styles.comparisonNote} id="comparison-note">
+        {selectedFamily && <strong>{visibleModels.length} {selectedFamily.name} {visibleModels.length === 1 ? "model" : "models"}. </strong>}
+        Dimensions are width × depth × height, or diameter (Ø) × height for round models. Differences between HEUTE’s listing and manual are noted below.
+      </p>
       <table className={styles.modelTable} role="table" aria-labelledby="comparison-heading" aria-describedby="comparison-note">
         <thead role="rowgroup"><tr role="row">
-          {["Model", "Dimensions", "Electrical", "Brush configuration", "Format and finish", "Typical locations"].map(label =>
+          {["Model", "Dimensions", "Electrical", "Brush configuration", "Format & placement", "Resources"].map(label =>
             <th key={label} role="columnheader" scope="col">{label}</th>
           )}
         </tr></thead>
-        <tbody role="rowgroup">{machines.map(m =>
-          <tr key={m.slug} role="row">
+        <tbody role="rowgroup">{visibleModels.map(m => {
+          const finish = galleries[m.slug]?.finishes[0];
+          return <tr key={m.slug} role="row">
             <th role="rowheader" scope="row">
               <div className={styles.modelIdentity}>
-                <img src={m.image} alt="" loading="lazy" width={56} height={64}/>
+                <img src={finish?.thumb ?? finish?.src ?? m.image} alt="" loading="lazy" width={72} height={80}/>
                 <div>
                   <a className={styles.modelName} href={"/machines/"+m.slug}>{m.name}</a>
-                  <a className={styles.specSource} href={pricingHref(m.slug)} aria-label={`Request pricing for ${m.name}`}>Request pricing</a>
-                  <a className={styles.specSource} href={"/downloads?model=" + m.slug} aria-label={m.name + " spec sheet and manuals"}>Spec sheet &amp; manuals</a>
-                  <a className={styles.specSource} href={m.specs.sourceUrl} aria-label={m.name+" specification source"}>Specification source</a>
+                  <a className={styles.modelPricing} href={pricingHref(m.slug)} aria-label={`Request pricing for ${m.name}`}>Request pricing</a>
                 </div>
               </div>
             </th>
@@ -137,16 +164,22 @@ function MachinesPage() {
               {m.specs.motorNote && <small><a className={styles.noteLink} href={operatingManual + "#page=27"}>{m.specs.motorNote}</a></small>}
             </ComparisonCell>
             <ComparisonCell label="Brush configuration">{m.specs.brushes}</ComparisonCell>
-            <ComparisonCell label="Format and finish">{m.format}<small>{m.colours}</small></ComparisonCell>
-            <ComparisonCell label="Typical locations">{m.ideal.slice(0,2).join(" · ")}</ComparisonCell>
-          </tr>
-        )}</tbody>
+            <ComparisonCell label="Format & placement">
+              {m.format}<small>{m.colours}</small>
+              <small className={styles.placement}>{m.ideal.slice(0,2).join(" · ")}</small>
+            </ComparisonCell>
+            <ComparisonCell label="Resources">
+              <a className={styles.sheetLink} href={"/downloads?model=" + m.slug} aria-label={m.name + " spec sheet and manuals"}>Spec sheet &amp; manuals</a>
+              <a className={styles.specSource} href={m.specs.sourceUrl} aria-label={m.name+" specification source"}>HEUTE specifications</a>
+            </ComparisonCell>
+          </tr>;
+        })}</tbody>
       </table>
       <p className={styles.powerNote}><strong>Electrical supply for Canadian orders.</strong> HEUTE’s model listings offer a 110 V option. Its operating manual specifies separate 230 V AC and 115 V AC versions, both at 50–60 Hz. Confirm the nameplate rating and plug for the unit you order. <a className={styles.noteLink} href={operatingManual + "#page=16"}>HEUTE operating manual, p. 16</a></p>
       <a className={styles.inlineLink} href="/guides/how-to-choose-a-shoe-shine-machine">Read the machine buying guide</a>
     </section>
     <CTA title="Need help choosing a model?"/>
-    <JsonLd data={{"@context":"https://schema.org","@type":"CollectionPage",name:"Automatic shoe shine machines",url:base+"/automatic-shoe-polishing-machines",mainEntity:{"@type":"ItemList",itemListElement:machines.map((m,i)=>({"@type":"ListItem",position:i+1,name:m.name,url:base+"/machines/"+m.slug}))}}}/>
+    <JsonLd data={{"@context":"https://schema.org","@type":"CollectionPage",name:"Automatic shoe shine machines",url:base+cataloguePath,mainEntity:{"@type":"ItemList",itemListElement:visibleModels.map((m,i)=>({"@type":"ListItem",position:i+1,name:m.name,url:base+"/machines/"+m.slug}))}}}/>
   </main></SiteShell>
 }
 
@@ -262,7 +295,14 @@ function GuidePage({slug}:{slug:string}) {
   </main></SiteShell>
 }
 
-function ClientsPage(){const logos=[["oxford-45ff744338.png","Oxford Properties"],["brookfield-4289eff41b.png","Brookfield"],["colliers-02a0547f9f.png","Colliers"],["quadreal-2c04cdb156.png","QuadReal"],["jw-marriott-6d98b00433.png","JW Marriott"],["yorkdale-3b7c0bef36.png","Yorkdale"],["riocan-3980d6609f.png","RioCan"],["granite-club-0104a419bf.png","Granite Club"],["calgary-stampede-67f2a4fdf5.png","Calgary Stampede"],["hockey-canada-2b7ecc9856.png","Hockey Canada"],["thewell-096481fb43.png","The Well"],["chick-fil-a-952074c328.png","Chick-fil-A"]];return <SiteShell><main id="main-content" tabIndex={-1}><Breadcrumbs items={[["HOME","/"],["FEATURED CLIENTS"]]}/><InnerHero eyebrow="COMMERCIAL FACILITIES" title="Organizations featured by ShoeShiner." intro="Explore the property groups, hotels, clubs and other organizations featured by ShoeShiner." image="/legacy-assets/shoeshiner-clients-55759f0501.jpg"/><section className="section"><div className="logo-grid">{logos.map(([logo,name])=><div key={logo}><img loading="lazy" src={"/legacy-assets/"+logo} alt={name+" logo"}/></div>)}</div></section><CTA title="Add a practical amenity to your facility."/></main></SiteShell>}
+function ClientsPage() {
+  return <SiteShell>
+    <main id="main-content" tabIndex={-1}>
+      <Breadcrumbs items={[["Home", "/"], ["Clients"]]} />
+      <ClientShowcase />
+    </main>
+  </SiteShell>;
+}
 function AboutPage() {
   return <SiteShell><main id="main-content" tabIndex={-1}>
     <Breadcrumbs items={[["HOME","/"],["ABOUT"]]}/>
@@ -287,13 +327,14 @@ function OrderPage({interest}:{interest?:string|string[]}) {
     <Breadcrumbs items={[["HOME","/"],["REQUEST PRICING"]]}/>
     <section className={styles.inquiry}>
       <div className={styles.inquiryIntro}>
-        <p className={styles.kicker}>Commercial inquiries</p>
         <h1>Request pricing</h1>
-        <p>Tell us which machine, supplies or parts you need and where they are going. ShoeShiner will follow up with options for your facility.</p>
-        <div className={styles.contactInfo}><h2>Prefer to call or email?</h2><a href={phoneHref}>{phoneDisplay}</a><a href={"mailto:"+email}>{email}</a></div>
+        <p>Tell us what your facility needs. ShoeShiner will follow up with pricing and options.</p>
       </div>
       <form className={styles.form} action="https://formspree.io/f/myewaykj" method="POST">
         <input type="hidden" name="_subject" value="New ShoeShiner.ca commercial inquiry"/>
+        <div className={`${styles.fields} ${styles.productField}`}>
+          <label className={styles.wide}>Product or model<select name="interest" defaultValue={selection ?? "Automatic shoe shine machine"}><option>Automatic shoe shine machine</option><optgroup label="Machines">{machines.map(m=><option key={m.slug}>{m.name}</option>)}</optgroup><optgroup label="Supplies and support">{Object.values(supplyInterests).map(name=><option key={name}>{name}</option>)}</optgroup></select></label>
+        </div>
         <p className={styles.requiredNote}>Fields marked * are required.</p>
         <fieldset><legend>Contact details</legend><div className={styles.fields}>
           <label>Name *<input name="name" required autoComplete="name"/></label>
@@ -304,7 +345,6 @@ function OrderPage({interest}:{interest?:string|string[]}) {
         <fieldset><legend>Facility and request</legend><div className={styles.fields}>
           <label>Facility city *<input name="city" required autoComplete="address-level2"/></label>
           <label>Facility type<select name="facility_type" defaultValue=""><option value="">Select a facility type</option>{facilities.map(f=><option key={f.slug}>{f.name}</option>)}<option>Other commercial facility</option></select></label>
-          <label className={styles.wide}>Product or model<select name="interest" defaultValue={selection ?? "Automatic shoe shine machine"}><option>Automatic shoe shine machine</option><optgroup label="Machines">{machines.map(m=><option key={m.slug}>{m.name}</option>)}</optgroup><optgroup label="Supplies and support">{Object.values(supplyInterests).map(name=><option key={name}>{name}</option>)}</optgroup></select></label>
           <label>Quantity<input name="quantity" type="number" min={1} step={1} inputMode="numeric"/></label>
           <label>Needed by<input type="date" name="required_date"/></label>
           <label className={styles.wide}>How can we help? *<textarea name="message" rows={4} required aria-describedby="message-tip"/></label>
@@ -313,6 +353,10 @@ function OrderPage({interest}:{interest?:string|string[]}) {
         <p className={styles.consent}>ShoeShiner may contact you about this inquiry. <a href="/legal">Privacy &amp; terms</a></p>
         <button className="button gold" type="submit">Send pricing request</button>
       </form>
+      <aside className={styles.contactInfo} aria-labelledby="quote-contact-heading">
+        <h2 id="quote-contact-heading">Prefer to call or email?</h2>
+        <a href={phoneHref}>{phoneDisplay}</a><a href={"mailto:"+email}>{email}</a>
+      </aside>
     </section>
   </main></SiteShell>
 }
@@ -327,10 +371,9 @@ export default async function CatchAll({params,searchParams}:Props){const {slug}
   if(path==="machines")permanentRedirect("/automatic-shoe-polishing-machines");
   if(path==="about")permanentRedirect("/about-electric-shoe-shine-machines");
   if(path==="order")permanentRedirect("/order-electric-shoe-shine-machines");
-  if(path==="clients")permanentRedirect("/facilities-that-use-shoe-polishing-machines");
   if(path==="blog")permanentRedirect("/guides");
   if(Object.hasOwn(legacyCities, path))permanentRedirect("/locations/"+legacyCities[path]);
-  if(path==="automatic-shoe-polishing-machines")return <MachinesPage/>;
+  if(path==="automatic-shoe-polishing-machines")return <MachinesPage family={(await searchParams)?.family}/>;
   if(path==="downloads") {
     const query = await searchParams;
     return <SiteShell><main id="main-content" tabIndex={-1}>
@@ -359,7 +402,7 @@ export default async function CatchAll({params,searchParams}:Props){const {slug}
   if(slug[0]==="locations"&&slug[1]&&cityBySlug.has(slug[1]))return <CityPage slug={slug[1]}/>;
   if(path==="guides")return <GuidesPage/>;
   if(slug[0]==="guides"&&slug[1]&&guideBySlug.has(slug[1]))return <GuidePage slug={slug[1]}/>;
-  if(path==="facilities-that-use-shoe-polishing-machines")return <ClientsPage/>;
+  if(path==="clients" || path==="facilities-that-use-shoe-polishing-machines")return <ClientsPage/>;
   if(path==="about-electric-shoe-shine-machines")return <AboutPage/>;
   if(path==="order-electric-shoe-shine-machines")return <OrderPage interest={(await searchParams)?.interest}/>;
   if(path==="legal")return <LegalPage/>;
