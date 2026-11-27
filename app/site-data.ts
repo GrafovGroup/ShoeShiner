@@ -8,4 +8,5 @@ export const nav: [string, string][] = [
   ["Machines", "/automatic-shoe-polishing-machines"],
   ["Facilities", "/facilities"],
   ["Supplies & parts", "/supplies"],
+  ["Downloads", "/downloads"],
 ];

@@ -45,7 +45,19 @@
   .mobileMenu:has(:popover-open) button span:first-child { transform: translateY(6px) rotate(45deg); }
   .mobileMenu:has(:popover-open) button span:nth-child(2) { opacity: 0; }
   .mobileMenu:has(:popover-open) button span:last-child { transform: translateY(-6px) rotate(-45deg); }
-  .mobileMenu nav { position: absolute; margin: 0; inset: 4rem var(--site-gutter) auto auto; color: #fafaf6; width: min(21rem, calc(100% - 2 * var(--site-gutter))); padding: .55rem 1.2rem; background: #191b18; box-shadow: 0 8px 14px #0003; border: 1px solid #494b43; }
+  .mobileMenu nav {
+    position: absolute;
+    inset: 4rem var(--site-gutter) auto auto;
+    margin: 0;
+    width: min(21rem, calc(100% - 2 * var(--site-gutter)));
+    max-height: calc(100dvh - 4rem - .5rem);
+    overflow-y: auto;
+    padding: .55rem 1.2rem;
+    color: #fafaf6;
+    background: #191b18;
+    box-shadow: 0 8px 14px #0003;
+    border: 1px solid #494b43;
+  }
   .mobileMenu nav a { display: block; padding: .72rem .2rem; border-bottom: 1px solid #484a43; }
   .mobileMenu nav .call { border-bottom: 0; color: var(--gold); }
 }
