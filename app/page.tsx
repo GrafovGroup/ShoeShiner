@@ -41,29 +41,29 @@ const questions = [
 
 export default function Home() {
   return (
-    <SiteShell>
+    <SiteShell homeHeader>
       <main id="main-content" tabIndex={-1} className={styles.home}>
         <section className={styles.hero} aria-labelledby="home-title">
+          <figure className={styles.heroInstallation}>
+            <img
+              src="/gallery/locations/polifix-2-eaton-centre.webp"
+              srcSet="/gallery/thumbs/locations/polifix-2-eaton-centre.webp 480w, /gallery/locations/polifix-2-eaton-centre.webp 1200w"
+              sizes="(max-width: 760px) 100vw, 53.5vw"
+              alt="Polifix 2 in a marble alcove beneath patterned wall panels at CF Toronto Eaton Centre"
+              width={1200} height={675} fetchPriority="high"
+            />
+            <figcaption>Polifix 2 · CF Toronto Eaton Centre</figcaption>
+          </figure>
           <div className={styles.heroCopy}>
-            <p className={styles.kicker}>Commercial shoe care</p>
-            <h1 id="home-title">Automatic shoe shine machines</h1>
+            <h1 id="home-title">See how shoe shine machines fit into your space</h1>
             <p className={styles.intro}>
-              Give guests and staff a place to brush and polish their shoes.
-              Explore self-service machines for offices, hotels and clubs across Canada.
+              Explore installation photos and videos from hotels, shopping centres and offices.
             </p>
             <div className={styles.actions}>
-              <a className={styles.primaryButton} href={catalogue}>Explore machines</a>
-              <a className={styles.textLink} href={pricing}>Request pricing</a>
+              <a className={styles.primaryButton} href="/installations">Explore installations</a>
+              <a className={styles.textLink} href={catalogue}>Compare models</a>
             </div>
           </div>
-          <img
-            className={styles.heroPhoto}
-            src="/installations/polifix-2-1440.webp"
-            srcSet="/installations/polifix-2-640.webp 640w, /installations/polifix-2-1440.webp 1440w"
-            sizes="(max-width: 40rem) 100vw, 53vw"
-            alt="Chrome Polifix 2 shoe shine machine installed against a marble wall at 333 Bay Street"
-            width={1440} height={1080} fetchPriority="high"
-          />
         </section>
 
         <section className={styles.clientBand} aria-label="Featured clients">

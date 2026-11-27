@@ -51,8 +51,8 @@ export function pageMetadata(
 export const homeMetadata = pageMetadata(
   "/",
   "Commercial Shoe Shine Machines in Canada",
-  "Compare commercial automatic shoe shine machines for offices, hotels and clubs across Canada. Find polish, parts and warranty information or request pricing.",
-  "/installations/polifix-2-1440.webp",
+  "Explore real shoe shine machine installations in Canadian hotels, shopping centres and offices. Compare 12 automatic polishing machines and request pricing.",
+  "/gallery/locations/polifix-2-eaton-centre.webp",
 );
 
 export function JsonLd({ data }: { data: object }) {

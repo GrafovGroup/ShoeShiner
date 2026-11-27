@@ -4,6 +4,12 @@ import { MobileMenu } from "./mobile-menu";
 import styles from "./site-shell.module.css";
 
 const pricing = "/order-electric-shoe-shine-machines";
+const homeNav: typeof nav = [
+  ["Installations", "/installations"],
+  ["Machines", "/automatic-shoe-polishing-machines"],
+  ["Facilities", "/facilities"],
+  ["Supplies & parts", "/supplies"],
+];
 
 function Logo() {
   return (
@@ -14,17 +20,18 @@ function Logo() {
   );
 }
 
-function Header() {
+function Header({ homeHeader }: { homeHeader: boolean }) {
+  const links = homeHeader ? homeNav : nav;
   return (
-    <header className={styles.header}>
+    <header className={homeHeader ? `${styles.header} ${styles.homeHeader}` : styles.header}>
       <a className={styles.skipLink} href="#main-content">Skip to content</a>
       <div className={styles.headerInner}>
         <Logo />
         <nav className={styles.desktopNav} aria-label="Main navigation">
-          {nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+          {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <a className={styles.quote} href={pricing}>Request pricing</a>
-        <MobileMenu />
+        <MobileMenu links={links} />
       </div>
     </header>
   );
@@ -73,6 +80,6 @@ function Footer() {
   );
 }
 
-export function SiteShell({ children }: { children: ReactNode }) {
-  return <><Header />{children}<Footer /></>;
+export function SiteShell({ children, homeHeader = false }: { children: ReactNode; homeHeader?: boolean }) {
+  return <><Header homeHeader={homeHeader} />{children}<Footer /></>;
 }

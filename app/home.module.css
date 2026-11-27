@@ -12,35 +12,52 @@
   text-wrap: balance;
 }
 .hero {
+  --hero-gutter: clamp(24px, 4vw, 76px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  background: #f3f0e9;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  background: #272e26;
+  color: #fcfbf5;
+}
+.heroInstallation {
+  position: relative;
+  min-height: clamp(410px, 38vw, 610px);
+  overflow: hidden;
+  margin: 0;
+}
+.heroInstallation img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% center;
+}
+.heroInstallation figcaption {
+  position: absolute;
+  left: var(--hero-gutter);
+  bottom: 1.15rem;
+  padding: .55rem .8rem;
+  background: #1b201bea;
+  color: white;
+  font-size: .86rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 .heroCopy {
-  align-self: center;
-  padding-block: clamp(3rem, 6vw, 7rem);
-  padding-inline: var(--site-gutter) clamp(2rem, 4vw, 5rem);
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.35rem;
+  padding: clamp(32px, 4.75vw, 76px) var(--hero-gutter) clamp(32px, 4.75vw, 76px) clamp(26px, 3.6vw, 58px);
 }
-.kicker {
-  display: flex;
-  align-items: center;
-  gap: .8rem;
-  color: #6c5529;
-  font-size: .86rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.kicker::before { content: ""; width: 1.9rem; height: 2px; background: #ab8440; }
 .hero h1 {
-  max-width: 16ch;
-  margin: 1.35rem 0;
-  font-size: clamp(3.4rem, 5.8vw, 6.15rem);
-  line-height: 1.02;
-  letter-spacing: -.06em;
+  max-width: 14ch;
+  font-size: clamp(43px, 4.65vw, 83px);
+  line-height: .97;
+  letter-spacing: -.061em;
 }
-.intro { max-width: 29rem; font-size: clamp(1.04rem, 1.25vw, 1.2rem); line-height: 1.58; color: var(--soft-ink); }
-.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem 1.55rem; margin-top: 1.8rem; }
+.intro { max-width: 39ch; font-size: clamp(1rem, 1.22vw, 1.23rem); line-height: 1.5; color: #e1e0d3; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.4rem; }
 .primaryButton {
   display: inline-flex;
   min-height: 3.1rem;
@@ -65,14 +82,16 @@
   text-underline-offset: .32em;
 }
 .textLink:hover, .clientLabel:hover { text-decoration-thickness: 2px; }
-.heroPhoto {
-  width: 100%;
-  height: 100%;
-  min-height: max(26rem, 32vw);
-  contain: size;
-  object-fit: cover;
-  object-position: 54% 37%;
+.hero .primaryButton {
+  min-height: 49px;
+  padding: .88rem 1.45rem;
+  background: #e9c780;
+  color: #201c15;
+  line-height: 1.2;
 }
+.hero .primaryButton:hover { background: #f4d898; }
+.hero .textLink { text-decoration-color: currentColor; text-underline-offset: .27em; }
+.home .hero a:focus-visible { outline-color: #f0ce85; }
 .clientBand, .range, .contact, .buyersInner {
   margin-inline: var(--site-gutter);
 }
@@ -130,19 +149,21 @@
 .contact { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.35rem 2rem; padding-block: clamp(3rem, 5.5vw, 6rem); }
 .home :is(a, summary):focus-visible { outline: 3px solid #956b1f; outline-offset: 4px; }
 @media (max-width: 52rem) {
-  .hero { grid-template-columns: 1fr .9fr; }
-  .heroCopy { padding-right: 1.5rem; }
-  .hero h1 { font-size: clamp(2.9rem, 6vw, 4rem); }
-  .heroPhoto { min-height: 25rem; }
   .buyersInner { grid-template-columns: .7fr 1fr; gap: 2rem; }
 }
+@media (min-width: 761px) and (max-width: 900px) {
+  .hero .textLink { display: none; }
+}
+@media (max-width: 760px) {
+  .hero { --hero-gutter: clamp(16px, 4.2vw, 28px); grid-template-columns: minmax(0, 1fr); }
+  .heroCopy { grid-row: 1; gap: 1rem; padding: clamp(28px, 7vw, 42px) var(--hero-gutter); }
+  .hero h1 { max-width: 16ch; font-size: clamp(37px, 9vw, 62px); }
+  .intro { max-width: 45ch; }
+  .actions { gap: .5rem 1rem; }
+  .heroInstallation { min-height: 0; aspect-ratio: 2; }
+  .heroInstallation figcaption { left: .65rem; bottom: .65rem; font-size: .75rem; }
+}
 @media (max-width: 40rem) {
-  .hero { display: flex; flex-direction: column; }
-  .heroCopy { align-self: stretch; padding: 2.65rem var(--site-gutter) 2rem; }
-  .hero h1 { margin-block: .75rem .9rem; max-width: 12ch; font-size: clamp(2.9rem, 11vw, 4.25rem); }
-  .kicker { font-size: .81rem; }
-  .actions { margin-top: 1.2rem; }
-  .heroPhoto { min-height: 0; height: auto; aspect-ratio: 1.65; contain: none; }
   .clientBand { display: block; padding-block: .5rem .85rem; }
   .clients { width: 100%; }
   .clients img { width: 94%; height: auto; aspect-ratio: 2; }
