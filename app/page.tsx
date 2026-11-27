@@ -46,23 +46,22 @@ export default function Home() {
         <section className={styles.hero} aria-labelledby="home-title">
           <figure className={styles.heroInstallation}>
             <img
-              src="/gallery/locations/polifix-2-eaton-centre.webp"
-              srcSet="/gallery/thumbs/locations/polifix-2-eaton-centre.webp 480w, /gallery/locations/polifix-2-eaton-centre.webp 1200w"
-              sizes="(max-width: 760px) 100vw, 53.5vw"
-              alt="Polifix 2 in a marble alcove beneath patterned wall panels at CF Toronto Eaton Centre"
-              width={1200} height={675} fetchPriority="high"
+              src="/gallery/locations/elegance-couleur-plus-four-seasons.webp"
+              srcSet="/gallery/thumbs/locations/elegance-couleur-plus-four-seasons.webp 480w, /gallery/locations/elegance-couleur-plus-four-seasons.webp 1200w"
+              sizes="(max-width: 735px) 100vw, 68vw"
+              alt="Graphite Elégance Couleur Plus installed in a Four Seasons hotel corridor."
+              width={1200} height={900} fetchPriority="high"
             />
-            <figcaption>Polifix 2 · CF Toronto Eaton Centre</figcaption>
+            <figcaption>
+              <a href="/machines/elegance-couleur-plus#photo-elegance-couleur-plus-four-seasons">
+                Four Seasons · Elégance Couleur Plus
+              </a>
+            </figcaption>
           </figure>
           <div className={styles.heroCopy}>
-            <h1 id="home-title">See how shoe shine machines fit into your space</h1>
-            <p className={styles.intro}>
-              Explore installation photos and videos from hotels, shopping centres and offices.
-            </p>
-            <div className={styles.actions}>
-              <a className={styles.primaryButton} href="/installations">Explore installations</a>
-              <a className={styles.textLink} href={catalogue}>Compare models</a>
-            </div>
+            <h1 id="home-title">Shoe care for <em>shared spaces.</em></h1>
+            <p className={styles.intro}>See automatic shoe shine machines in hotels, offices and shopping centres.</p>
+            <a className={styles.primaryButton} href="/installations">Explore installations</a>
           </div>
         </section>
 

@@ -12,52 +12,66 @@
   text-wrap: balance;
 }
 .hero {
-  --hero-gutter: clamp(24px, 4vw, 76px);
+  --hero-gutter: clamp(22px, 4vw, 76px);
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  background: #272e26;
-  color: #fcfbf5;
+  grid-template-columns: 53% 47%;
+  min-height: clamp(405px, 42vw, 640px);
+  background: #202822;
+  color: #fff;
 }
 .heroInstallation {
-  position: relative;
-  min-height: clamp(410px, 38vw, 610px);
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 68%;
   overflow: hidden;
   margin: 0;
 }
 .heroInstallation img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 45% center;
+  object-position: 36% 64%;
+}
+.heroInstallation::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 43%, #20282248 63%, #202822);
+  pointer-events: none;
 }
 .heroInstallation figcaption {
   position: absolute;
+  z-index: 1;
   left: var(--hero-gutter);
-  bottom: 1.15rem;
-  padding: .55rem .8rem;
-  background: #1b201bea;
-  color: white;
-  font-size: .86rem;
-  font-weight: 600;
+  bottom: 1.125rem;
+  max-width: calc(100% - 2 * var(--hero-gutter));
+  background: #202822eb;
+  font-size: clamp(.8rem, 1.02vw, .91rem);
   line-height: 1.35;
 }
+.heroInstallation figcaption a { display: block; padding: .42rem .65rem; }
+.heroInstallation figcaption a:hover { text-decoration: underline; }
 .heroCopy {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 1.35rem;
-  padding: clamp(32px, 4.75vw, 76px) var(--hero-gutter) clamp(32px, 4.75vw, 76px) clamp(26px, 3.6vw, 58px);
+  position: relative;
+  grid-column: 2;
+  align-self: center;
+  padding: clamp(29px, 4vw, 70px) var(--hero-gutter) clamp(35px, 4vw, 70px) 0;
 }
 .hero h1 {
-  max-width: 14ch;
-  font-size: clamp(43px, 4.65vw, 83px);
-  line-height: .97;
-  letter-spacing: -.061em;
+  font: 400 clamp(3.375rem, 6.6vw, 6.5625rem)/.94 Baskerville, Georgia, serif;
+  letter-spacing: -.055em;
 }
-.intro { max-width: 39ch; font-size: clamp(1rem, 1.22vw, 1.23rem); line-height: 1.5; color: #e1e0d3; }
-.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.4rem; }
+.hero h1 em { display: block; color: #f2d79f; }
+.hero .intro {
+  max-width: 32ch;
+  margin: 1.18rem 0 1.4rem;
+  color: #edf0e8;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.48;
+}
 .primaryButton {
   display: inline-flex;
   min-height: 3.1rem;
@@ -83,14 +97,13 @@
 }
 .textLink:hover, .clientLabel:hover { text-decoration-thickness: 2px; }
 .hero .primaryButton {
-  min-height: 49px;
-  padding: .88rem 1.45rem;
-  background: #e9c780;
-  color: #201c15;
+  min-height: 46px;
+  padding: .65rem 1.15rem;
+  background: #e7cc8c;
+  color: #20271d;
   line-height: 1.2;
 }
-.hero .primaryButton:hover { background: #f4d898; }
-.hero .textLink { text-decoration-color: currentColor; text-underline-offset: .27em; }
+.hero .primaryButton:hover { background: #f1dcaa; }
 .home .hero a:focus-visible { outline-color: #f0ce85; }
 .clientBand, .range, .contact, .buyersInner {
   margin-inline: var(--site-gutter);
@@ -151,17 +164,17 @@
 @media (max-width: 52rem) {
   .buyersInner { grid-template-columns: .7fr 1fr; gap: 2rem; }
 }
-@media (min-width: 761px) and (max-width: 900px) {
-  .hero .textLink { display: none; }
-}
-@media (max-width: 760px) {
-  .hero { --hero-gutter: clamp(16px, 4.2vw, 28px); grid-template-columns: minmax(0, 1fr); }
-  .heroCopy { grid-row: 1; gap: 1rem; padding: clamp(28px, 7vw, 42px) var(--hero-gutter); }
-  .hero h1 { max-width: 16ch; font-size: clamp(37px, 9vw, 62px); }
-  .intro { max-width: 45ch; }
-  .actions { gap: .5rem 1rem; }
-  .heroInstallation { min-height: 0; aspect-ratio: 2; }
-  .heroInstallation figcaption { left: .65rem; bottom: .65rem; font-size: .75rem; }
+@media (max-width: 735px) {
+  .hero { --hero-gutter: clamp(16px, 4.2vw, 26px); display: block; min-height: 0; }
+  .heroInstallation { position: relative; width: 100%; height: clamp(190px, 50vw, 320px); }
+  .heroInstallation img { object-position: 25% 62%; }
+  .heroInstallation::after { display: none; }
+  .heroInstallation figcaption { bottom: .58rem; }
+  .heroCopy { padding: 1.55rem var(--hero-gutter) 1.7rem; }
+  .hero h1 { font-size: clamp(2.625rem, 9.1vw, 3.9375rem); line-height: .97; text-wrap: wrap; }
+  .hero h1 em { display: inline; }
+  .hero .intro { margin: .65rem 0 .85rem; max-width: 40ch; font-size: 1rem; }
+  .hero .primaryButton { min-height: 44px; }
 }
 @media (max-width: 40rem) {
   .clientBand { display: block; padding-block: .5rem .85rem; }
