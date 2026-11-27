@@ -1,17 +1,208 @@
-export type Machine={slug:string;name:string;colours:string;format:string;intro:string;image:string;ideal:string[]};
-export const machines:Machine[]=[
-  {slug:"ellipse-plus",name:"Ellipse Plus",colours:"2 colour options",format:"Premium freestanding",intro:"A tall architectural machine with a compact curved footprint for visible lobby placement.",image:"/legacy-assets/ellipse-plus-675da6e91f.png",ideal:["Office and hotel lobbies","Design-led reception areas","High-visibility amenity zones"]},
-  {slug:"quadro-plus",name:"Quadro Plus",colours:"1 colour option",format:"Premium freestanding",intro:"A clean rectangular form suited to contemporary commercial interiors and daily guest use.",image:"/legacy-assets/quadro-plus-7708627d8f.png",ideal:["Corporate towers","Executive floors","Member facilities"]},
-  {slug:"elegance-couleur-plus",name:"Elégance Couleur Plus",colours:"5 colour options",format:"Enclosed freestanding",intro:"A premium enclosed design that makes the machine an intentional part of the interior.",image:"/legacy-assets/elegance-couleur-plu-4e237c89a2.png",ideal:["Hotels","Clubs","Signature office buildings"]},
-  {slug:"elegance-nature-plus",name:"Elégance Nature Plus",colours:"5 colour options",format:"Enclosed freestanding",intro:"A refined enclosed machine for facilities that want a warmer material expression.",image:"/legacy-assets/elegance-nature-plus-17cc9f65ef.png",ideal:["Private clubs","Hospitality","Executive environments"]},
-  {slug:"polifix-3",name:"Polifix 3",colours:"7 colour options",format:"Freestanding",intro:"A recognizable commercial format with an upright grip and accessible three-brush arrangement.",image:"/legacy-assets/polifix-3-51a199806a.png",ideal:["Busy office lobbies","Public facilities","Conference venues"]},
-  {slug:"polifix-4",name:"Polifix 4",colours:"6 colour options",format:"Freestanding",intro:"A substantial upright model for prominent placement and repeat commercial use.",image:"/legacy-assets/polifix-4-50ec272276.png",ideal:["Large properties","Hotels","High-traffic reception areas"]},
-  {slug:"polifix-2",name:"Polifix 2",colours:"4 colour options",format:"Compact freestanding",intro:"A practical stainless-steel format with a tall handle and compact floor footprint.",image:"/legacy-assets/polifix-2-255bee4930.png",ideal:["Office buildings","Concierge areas","Space-conscious lobbies"]},
-  {slug:"polifix-2-plus",name:"Polifix 2 Plus",colours:"4 colour options",format:"Compact freestanding",intro:"A refined Polifix configuration for commercial interiors requiring a clean, durable footprint.",image:"/legacy-assets/polifix-2-plus-2bcef897d9.png",ideal:["Tenant amenity areas","Hotels","Professional services offices"]},
-  {slug:"cosmo-plus",name:"Cosmo Plus",colours:"7 colour options",format:"Compact floor unit",intro:"A low-profile automatic shoe polisher that fits beneath counters or beside seating areas.",image:"/legacy-assets/cosmo-plus-70f296737f.png",ideal:["Smaller lobbies","Executive suites","Back-of-house staff areas"]},
-  {slug:"elegance-couleur",name:"Elégance Couleur",colours:"5 colour options",format:"Enclosed wall-form",intro:"An elegant enclosed machine that gives a facility a strong, finished visual presence.",image:"/legacy-assets/elegance-couleur-379a322297.png",ideal:["Premium hospitality","Private clubs","Reception areas"]},
-  {slug:"elegance-nature",name:"Elégance Nature",colours:"6 colour options",format:"Enclosed wall-form",intro:"A warm-finish machine family for interiors where natural materials shape the design language.",image:"/legacy-assets/elegance-nature-db165ff515.png",ideal:["Clubhouses","Hotels","Boutique commercial properties"]},
-  {slug:"ellipse",name:"Ellipse",colours:"Architectural finish",format:"Premium freestanding",intro:"A streamlined vertical machine with a minimal oval profile for modern lobby environments.",image:"/legacy-assets/ellipse-5af52f2cfb.png",ideal:["Modern office towers","Hotels","Design-conscious public spaces"]},
+export type Machine = {
+  slug: string;
+  name: string;
+  colours: string;
+  format: string;
+  intro: string;
+  image: string;
+  ideal: string[];
+  specs: {
+    dimensions: string;
+    dimensionNote?: string;
+    motorWatts: number;
+    motorNote?: string;
+    brushes: string;
+    sourceUrl: string;
+  };
+};
+
+export const operatingManual = "https://www.heute-shoeshine.de/fileadmin/user_upload/SPM_Bedienungsanleitung_DE_EN_FR_ES_IT_PL_8.5.2026_screen.pdf";
+const modelSource = "https://www.heute-shoeshine.de/en/shoe-shine-machine/";
+
+export const machines: Machine[] = [
+  {
+    slug: "ellipse-plus",
+    name: "Ellipse Plus",
+    colours: "2 colour options",
+    format: "Premium freestanding",
+    intro: "A tall architectural machine with a compact curved footprint for visible lobby placement.",
+    image: "/legacy-assets/ellipse-plus-675da6e91f.png",
+    ideal: ["Office and hotel lobbies", "Design-led reception areas", "High-visibility amenity zones"],
+    specs: {
+      dimensions: "Ø 44 × 127 cm",
+      motorWatts: 60,
+      brushes: "1 pre-cleaning + 1 polishing (both Ø 22 cm), with polish dispenser",
+      sourceUrl: modelSource + "ellipse",
+    },
+  },
+  {
+    slug: "quadro-plus",
+    name: "Quadro Plus",
+    colours: "1 colour option",
+    format: "Premium freestanding",
+    intro: "A clean rectangular form suited to contemporary commercial interiors and daily guest use.",
+    image: "/legacy-assets/quadro-plus-7708627d8f.png",
+    ideal: ["Corporate towers", "Executive floors", "Member facilities"],
+    specs: {
+      dimensions: "38 × 34 × 127 cm",
+      motorWatts: 150,
+      motorNote: "The manual gives 60 W for the Quadro family.",
+      brushes: "1 pre-cleaning + 1 polishing (both Ø 22 cm), with polish dispenser",
+      sourceUrl: "https://www.heute.pl/maszyny-do-czyszczenia-obuwia/design/quadro/",
+    },
+  },
+  {
+    slug: "elegance-couleur-plus",
+    name: "Elégance Couleur Plus",
+    colours: "5 colour options",
+    format: "Enclosed freestanding",
+    intro: "A premium enclosed design that makes the machine an intentional part of the interior.",
+    image: "/legacy-assets/elegance-couleur-plu-4e237c89a2.png",
+    ideal: ["Hotels", "Clubs", "Signature office buildings"],
+    specs: {
+      dimensions: "50 × 30 × 86 cm",
+      motorWatts: 140,
+      brushes: "1 pre-cleaning + 2 polishing (all Ø 13 cm)",
+      sourceUrl: modelSource + "elegance-couleur",
+    },
+  },
+  {
+    slug: "elegance-nature-plus",
+    name: "Elégance Nature Plus",
+    colours: "5 colour options",
+    format: "Enclosed freestanding",
+    intro: "A refined enclosed machine for facilities that want a warmer material expression.",
+    image: "/legacy-assets/elegance-nature-plus-17cc9f65ef.png",
+    ideal: ["Private clubs", "Hospitality", "Executive environments"],
+    specs: {
+      dimensions: "50 × 30 × 86 cm",
+      motorWatts: 140,
+      brushes: "1 pre-cleaning + 2 polishing (all Ø 13 cm)",
+      sourceUrl: modelSource + "elegance-nature",
+    },
+  },
+  {
+    slug: "polifix-3",
+    name: "Polifix 3",
+    colours: "7 colour options",
+    format: "Freestanding",
+    intro: "A recognizable commercial format with an upright grip and accessible three-brush arrangement.",
+    image: "/legacy-assets/polifix-3-51a199806a.png",
+    ideal: ["Busy office lobbies", "Public facilities", "Conference venues"],
+    specs: {
+      dimensions: "56 × 31 × 85 cm",
+      motorWatts: 60,
+      brushes: "1 pre-cleaning + 2 polishing (all Ø 22 cm)",
+      sourceUrl: modelSource + "polifix-3",
+    },
+  },
+  {
+    slug: "polifix-4",
+    name: "Polifix 4",
+    colours: "6 colour options",
+    format: "Freestanding",
+    intro: "A substantial upright model for prominent placement and repeat commercial use.",
+    image: "/legacy-assets/polifix-4-50ec272276.png",
+    ideal: ["Large properties", "Hotels", "High-traffic reception areas"],
+    specs: {
+      dimensions: "77 × 39 × 93 cm",
+      motorWatts: 180,
+      brushes: "1 pre-cleaning (Ø 19 cm) + 3 polishing (Ø 22 cm)",
+      sourceUrl: "https://www.heute-shoeshine.de/schuhputzmaschine/polifix-4",
+    },
+  },
+  {
+    slug: "polifix-2",
+    name: "Polifix 2",
+    colours: "4 colour options",
+    format: "Compact freestanding",
+    intro: "A practical stainless-steel format with a tall handle and compact floor footprint.",
+    image: "/legacy-assets/polifix-2-255bee4930.png",
+    ideal: ["Office buildings", "Concierge areas", "Space-conscious lobbies"],
+    specs: {
+      dimensions: "56 × 31 × 94 cm",
+      motorWatts: 60,
+      brushes: "1 pre-cleaning + 2 polishing (all Ø 22 cm)",
+      sourceUrl: modelSource + "polifix-2",
+    },
+  },
+  {
+    slug: "polifix-2-plus",
+    name: "Polifix 2 Plus",
+    colours: "4 colour options",
+    format: "Compact freestanding",
+    intro: "A refined Polifix configuration for commercial interiors requiring a clean, durable footprint.",
+    image: "/legacy-assets/polifix-2-plus-2bcef897d9.png",
+    ideal: ["Tenant amenity areas", "Hotels", "Professional services offices"],
+    specs: {
+      dimensions: "56 × 32 × 102 cm",
+      motorWatts: 60,
+      dimensionNote: "The manual gives a width of 59 cm.",
+      brushes: "1 pre-cleaning + 2 polishing (all Ø 22 cm)",
+      sourceUrl: modelSource + "polifix-2",
+    },
+  },
+  {
+    slug: "cosmo-plus",
+    name: "Cosmo Plus",
+    colours: "7 colour options",
+    format: "Freestanding with handle",
+    intro: "A compact shoe polisher with a 95 cm-high support handle and a push-button starter in the grip.",
+    image: "/legacy-assets/cosmo-plus-70f296737f.png",
+    ideal: ["Smaller lobbies", "Executive suites", "Back-of-house staff areas"],
+    specs: {
+      dimensions: "60 × 38 × 95 cm",
+      motorWatts: 140,
+      dimensionNote: "The manual gives a depth of 42 cm.",
+      brushes: "1 pre-cleaning + 2 polishing (all Ø 13 cm)",
+      sourceUrl: modelSource + "cosmo",
+    },
+  },
+  {
+    slug: "elegance-couleur",
+    name: "Elégance Couleur",
+    colours: "5 colour options",
+    format: "Enclosed wall-form",
+    intro: "An elegant enclosed machine that gives a facility a strong, finished visual presence.",
+    image: "/legacy-assets/elegance-couleur-379a322297.png",
+    ideal: ["Premium hospitality", "Private clubs", "Reception areas"],
+    specs: {
+      dimensions: "50 × 30 × 36 cm",
+      motorWatts: 140,
+      brushes: "1 pre-cleaning + 2 polishing (all Ø 13 cm)",
+      sourceUrl: modelSource + "elegance-couleur",
+    },
+  },
+  {
+    slug: "elegance-nature",
+    name: "Elégance Nature",
+    colours: "6 colour options",
+    format: "Enclosed wall-form",
+    intro: "A warm-finish machine family for interiors where natural materials shape the design language.",
+    image: "/legacy-assets/elegance-nature-db165ff515.png",
+    ideal: ["Clubhouses", "Hotels", "Boutique commercial properties"],
+    specs: {
+      dimensions: "50 × 30 × 36 cm",
+      motorWatts: 140,
+      brushes: "1 pre-cleaning + 2 polishing (all Ø 13 cm)",
+      sourceUrl: modelSource + "elegance-nature",
+    },
+  },
+  {
+    slug: "ellipse",
+    name: "Ellipse",
+    colours: "Architectural finish",
+    format: "Premium freestanding",
+    intro: "A streamlined vertical machine with a minimal oval profile for modern lobby environments.",
+    image: "/legacy-assets/ellipse-5af52f2cfb.png",
+    ideal: ["Modern office towers", "Hotels", "Design-conscious public spaces"],
+    specs: {
+      dimensions: "Ø 44 × 127 cm",
+      motorWatts: 60,
+      brushes: "1 pre-cleaning + 2 polishing (all Ø 22 cm)",
+      sourceUrl: modelSource + "ellipse",
+    },
+  },
 ];
 export const machineBySlug=new Map(machines.map(x=>[x.slug,x]));
 

@@ -1,7 +1,7 @@
 import type {Metadata} from "next";
 import { JsonLd, pageMetadata, pageSummaries, siteOrigin as base } from "../seo";
 import {notFound,permanentRedirect} from "next/navigation";
-import {cities,cityBySlug,facilities,facilityBySlug,guideBySlug,guides,machineBySlug,machines} from "../content";
+import {cities,cityBySlug,facilities,facilityBySlug,guideBySlug,guides,machineBySlug,machines,operatingManual} from "../content";
 import {SiteShell} from "../site-shell";
 import styles from "../interior.module.css";
 import {email,phoneDisplay,phoneHref} from "../site-data";
@@ -77,6 +77,13 @@ function CTA({title="Request pricing for your facility",interest}:{title?:string
 }
 function FAQ({eyebrow,title,items}:{eyebrow:string;title:string;items:Array<[string,string]>}){return <section className="section faq"><p className="eyebrow dark">{eyebrow}</p><h2>{title}</h2><div>{items.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>}
 
+function ComparisonCell({label, children}: {label: string; children: React.ReactNode}) {
+  return <td role="cell">
+    <span className={styles.mobileLabel} aria-hidden="true">{label}</span>
+    <div>{children}</div>
+  </td>;
+}
+
 function MachinesPage() {
   return <SiteShell><main id="main-content" tabIndex={-1}>
     <Breadcrumbs items={[["HOME","/"],["MACHINES"]]}/>
@@ -84,15 +91,43 @@ function MachinesPage() {
       <div className="hero-actions"><a className="button gold" href="#compare-models">Compare models</a><a className={styles.inlineLink} href={orderPath}>Request pricing</a></div>
     </InnerHero>
     <section className={styles.comparison} id="compare-models" aria-labelledby="comparison-heading">
-      <div className={styles.sectionIntro}><h2 id="comparison-heading">Compare {machines.length} models</h2><p>Start with the available floor space and where people will use the machine. Select a model for placement guidance and pricing.</p></div>
-      <table className={styles.modelTable}>
-        <thead><tr><th scope="col">Model</th><th scope="col">Format and finish</th><th scope="col">Typical locations</th></tr></thead>
-        <tbody>{machines.map(m => <tr key={m.slug}>
-          <th scope="row"><a href={"/machines/"+m.slug}><img src={m.image} alt="" loading="lazy" width={64} height={72}/><span>{m.name}</span></a></th>
-          <td>{m.format}<small>{m.colours}</small></td>
-          <td>{m.ideal.slice(0,2).join(" · ")}</td>
-        </tr>)}</tbody>
+      <div className={styles.sectionIntro}>
+        <h2 id="comparison-heading">Compare {machines.length} models</h2>
+        <p id="comparison-note">Dimensions are width × depth × height. Round models use diameter (Ø) × height. Where HEUTE’s model listing and operating manual differ, both figures appear in the row.</p>
+      </div>
+      <table className={styles.modelTable} role="table" aria-labelledby="comparison-heading" aria-describedby="comparison-note">
+        <thead role="rowgroup"><tr role="row">
+          {["Model", "Dimensions", "Electrical", "Brush configuration", "Format and finish", "Typical locations"].map(label =>
+            <th key={label} role="columnheader" scope="col">{label}</th>
+          )}
+        </tr></thead>
+        <tbody role="rowgroup">{machines.map(m =>
+          <tr key={m.slug} role="row">
+            <th role="rowheader" scope="row">
+              <div className={styles.modelIdentity}>
+                <img src={m.image} alt="" loading="lazy" width={56} height={64}/>
+                <div>
+                  <a className={styles.modelName} href={"/machines/"+m.slug}>{m.name}</a>
+                  <a className={styles.specSource} href={m.specs.sourceUrl} aria-label={m.name+" specification source"}>Specification source</a>
+                </div>
+              </div>
+            </th>
+            <ComparisonCell label="Dimensions">
+              {m.specs.dimensions}
+              {m.specs.dimensionNote && <small><a className={styles.noteLink} href={operatingManual + "#page=27"}>{m.specs.dimensionNote}</a></small>}
+            </ComparisonCell>
+            <ComparisonCell label="Electrical">
+              {m.specs.motorWatts} W motor
+              <small>230 V / optional 110 V</small>
+              {m.specs.motorNote && <small><a className={styles.noteLink} href={operatingManual + "#page=27"}>{m.specs.motorNote}</a></small>}
+            </ComparisonCell>
+            <ComparisonCell label="Brush configuration">{m.specs.brushes}</ComparisonCell>
+            <ComparisonCell label="Format and finish">{m.format}<small>{m.colours}</small></ComparisonCell>
+            <ComparisonCell label="Typical locations">{m.ideal.slice(0,2).join(" · ")}</ComparisonCell>
+          </tr>
+        )}</tbody>
       </table>
+      <p className={styles.powerNote}><strong>Electrical supply for Canadian orders.</strong> HEUTE’s model listings offer a 110 V option. Its operating manual specifies separate 230 V AC and 115 V AC versions, both at 50–60 Hz. Confirm the nameplate rating and plug for the unit you order. <a className={styles.noteLink} href={operatingManual + "#page=16"}>HEUTE operating manual, p. 16</a></p>
       <a className={styles.inlineLink} href="/guides/how-to-choose-a-shoe-shine-machine">Read the machine buying guide</a>
     </section>
     <CTA title="Need help choosing a model?"/>

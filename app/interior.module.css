@@ -85,10 +85,17 @@
 
 .comparison,
 .specs {
-  max-width: 79rem;
   margin: auto;
   padding: clamp(3rem, 6vw, 5.5rem) 1.5rem;
   scroll-margin-top: 1.25rem;
+}
+
+.comparison {
+  padding-inline: clamp(1rem, 4vw, 6rem);
+}
+
+.specs {
+  max-width: 79rem;
 }
 
 .sectionIntro {
@@ -109,7 +116,7 @@
 }
 
 .sectionIntro p {
-  max-width: 53ch;
+  max-width: 64ch;
   margin: 0;
   color: #48504c;
 }
@@ -129,11 +136,12 @@
 
 .modelTable th,
 .modelTable td {
-  padding: .65rem 1rem;
+  padding: .85rem clamp(.65rem, 1.15vw, 1.4rem);
   font-size: 1rem;
   text-align: left;
   line-height: 1.4;
   border-bottom: 1px solid #dae0d9;
+  vertical-align: middle;
 }
 
 .modelTable thead th {
@@ -141,34 +149,47 @@
   font-size: .91rem;
 }
 
-.modelTable tbody th {
-  width: 36%;
-  font-size: 1.1rem;
+.modelTable thead th:first-child {
+  width: 21%;
 }
 
-.modelTable td:nth-child(2) {
-  width: 27%;
+.modelTable thead th:nth-child(4) {
+  width: 20%;
 }
 
-.modelTable th a {
-  display: inline-flex;
+.modelIdentity {
+  display: grid;
+  grid-template-columns: clamp(2.5rem, 4vw, 4rem) minmax(0, 1fr);
   align-items: center;
-  min-height: 44px;
-  gap: 1rem;
-  padding-block: .1rem;
-  font-weight: 650;
+  gap: clamp(.5rem, 1vw, 1rem);
 }
 
-.modelTable th a span {
+.modelIdentity img {
+  width: 100%;
+  height: 4.25rem;
+  object-fit: contain;
+}
+
+.modelName,
+.specSource {
+  display: block;
+  width: fit-content;
   text-decoration: underline;
   text-decoration-color: #a89677;
   text-underline-offset: .2em;
 }
 
-.modelTable th a img {
-  width: 3.5rem;
-  height: 4.2rem;
-  object-fit: contain;
+.modelName {
+  padding-block: .2rem;
+  font-size: 1.08rem;
+  font-weight: 650;
+}
+
+.specSource {
+  padding-block: .25rem;
+  color: #515a51;
+  font-size: .875rem;
+  font-weight: 400;
 }
 
 .modelTable small {
@@ -176,6 +197,82 @@
   color: #57605a;
   margin-top: .2rem;
   font-size: .89rem;
+}
+
+.powerNote {
+  max-width: 82ch;
+  margin: 0 0 1rem;
+  line-height: 1.55;
+}
+
+.noteLink {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.mobileLabel {
+  display: none;
+}
+
+@media (max-width: 65rem) {
+  .modelTable {
+    display: block;
+    border: 0;
+    background: none;
+  }
+
+  .modelTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .modelTable tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .modelTable tbody tr {
+    display: block;
+    background: #fff;
+    border: 1px solid #c7cfc6;
+  }
+
+  .modelTable tbody th {
+    display: block;
+    padding: .75rem 1rem;
+    background: #eff1eb;
+  }
+
+  .modelIdentity {
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+    gap: .85rem;
+  }
+
+  .modelTable td {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+    align-items: baseline;
+    gap: .75rem;
+    margin-inline: 1rem;
+    padding: .65rem 0;
+  }
+
+  .modelTable td:last-child {
+    border-bottom: 0;
+  }
+
+  .mobileLabel {
+    display: block;
+    color: #485349;
+    font-size: .875rem;
+    font-weight: 650;
+  }
 }
 
 .specs dl {
@@ -410,30 +507,6 @@
 }
 
 @media (max-width: 560px) {
-  .modelTable th,
-  .modelTable td {
-    padding: .7rem .45rem;
-    font-size: .89rem;
-    vertical-align: top;
-    overflow-wrap: break-word;
-  }
-
-  .modelTable tbody th,
-  .modelTable td:nth-child(2) {
-    width: 33%;
-  }
-
-  .modelTable th a {
-    display: grid;
-    align-content: start;
-    gap: .35rem;
-  }
-
-  .modelTable th a img {
-    width: 2.5rem;
-    height: 2.75rem;
-  }
-
   .fields {
     grid-template-columns: 1fr;
   }
