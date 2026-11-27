@@ -121,6 +121,7 @@ function MachinesPage() {
                 <img src={m.image} alt="" loading="lazy" width={56} height={64}/>
                 <div>
                   <a className={styles.modelName} href={"/machines/"+m.slug}>{m.name}</a>
+                  <a className={styles.specSource} href={pricingHref(m.slug)} aria-label={`Request pricing for ${m.name}`}>Request pricing</a>
                   <a className={styles.specSource} href={"/downloads?model=" + m.slug} aria-label={m.name + " spec sheet and manuals"}>Spec sheet &amp; manuals</a>
                   <a className={styles.specSource} href={m.specs.sourceUrl} aria-label={m.name+" specification source"}>Specification source</a>
                 </div>
