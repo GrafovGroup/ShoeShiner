@@ -10,6 +10,7 @@ import mediaStyles from "../product-media.module.css";
 import { BrushPhotos, FactoryFilm, RefillDemo } from "../product-media";
 import galleryData from "../machine-galleries.json";
 import { MachineGallery, type MachineMedia } from "../machine-gallery";
+import { MachineDownloads } from "../machine-downloads";
 import {email,phoneDisplay,phoneHref} from "../site-data";
 
 const galleries: Record<string, MachineMedia> = galleryData;
@@ -184,9 +185,10 @@ function MachinePage({slug}:{slug:string}) {
   return <SiteShell><main id="main-content" tabIndex={-1}>
     <Breadcrumbs items={[["HOME","/"],["MACHINES","/automatic-shoe-polishing-machines"],[m.name]]}/>
     <InnerHero eyebrow={m.format} title={m.name} intro={m.intro} image={m.image}>
-      <div className="hero-actions"><a className="button gold" href={pricingHref(m.slug)}>Request {m.name} pricing</a><a className={styles.inlineLink} href="#gallery">View gallery</a><a className={styles.inlineLink} href="/automatic-shoe-polishing-machines#compare-models">Compare models</a></div>
+      <div className="hero-actions"><a className="button gold" href={pricingHref(m.slug)}>Request {m.name} pricing</a><a className={styles.inlineLink} href="#gallery">View gallery</a><a className={styles.inlineLink} href="#downloads">Spec sheet &amp; manuals</a><a className={styles.inlineLink} href="/automatic-shoe-polishing-machines#compare-models">Compare models</a></div>
     </InnerHero>
     <MachineDetails machine={m}/>
+    <MachineDownloads machine={m}/>
     <MachineGallery name={m.name} media={gallery}/>
     {m.slug === "ellipse" && <FactoryFilm model="Ellipse" />}
     <FAQ eyebrow="Buying guide" title={m.name+" questions"} items={faq}/>

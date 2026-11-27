@@ -1,0 +1,62 @@
+{
+  "ellipse-plus": {
+    "pages": 1,
+    "kilobytes": 164,
+    "servicePage": 23
+  },
+  "quadro-plus": {
+    "pages": 1,
+    "kilobytes": 165,
+    "servicePage": 23
+  },
+  "elegance-couleur-plus": {
+    "pages": 2,
+    "kilobytes": 292,
+    "servicePage": 25
+  },
+  "elegance-nature-plus": {
+    "pages": 2,
+    "kilobytes": 311,
+    "servicePage": 25
+  },
+  "polifix-3": {
+    "pages": 3,
+    "kilobytes": 477,
+    "servicePage": 22
+  },
+  "polifix-4": {
+    "pages": 1,
+    "kilobytes": 213,
+    "servicePage": 23
+  },
+  "polifix-2": {
+    "pages": 2,
+    "kilobytes": 290,
+    "servicePage": 22
+  },
+  "polifix-2-plus": {
+    "pages": 2,
+    "kilobytes": 347,
+    "servicePage": 22
+  },
+  "cosmo-plus": {
+    "pages": 3,
+    "kilobytes": 460,
+    "servicePage": 25
+  },
+  "elegance-couleur": {
+    "pages": 2,
+    "kilobytes": 370,
+    "servicePage": 25
+  },
+  "elegance-nature": {
+    "pages": 2,
+    "kilobytes": 404,
+    "servicePage": 25
+  },
+  "ellipse": {
+    "pages": 3,
+    "kilobytes": 404,
+    "servicePage": 24
+  }
+}
